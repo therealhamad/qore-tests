@@ -1,0 +1,53 @@
+{
+  "ranAt": "2026-11-23T13:42:48.768Z",
+  "chainId": "qorechain-diana",
+  "mode": "hybrid (ML-KEM-1024 + X25519)",
+  "allOk": true,
+  "envelopeSizeBytes": 3548,
+  "plaintextSizeBytes": 164,
+  "steps": [
+    {
+      "step": "register KEM key (buyer)",
+      "ok": true,
+      "detail": "mlkem pubkey 1568B",
+      "txHash": "12C32C3FA8DF46946A2232B05F68F84AD5CAF0D785081FCD4D5CC758027DB685"
+    },
+    {
+      "step": "register KEM key (supplier)",
+      "ok": true,
+      "detail": "mlkem pubkey 1568B",
+      "txHash": "5B8620B65C13A767BCD3BEC5AD1FD42002E5D4A5D44208AA39F19D62910005ED"
+    },
+    {
+      "step": "register KEM key (logistics)",
+      "ok": true,
+      "detail": "mlkem pubkey 1568B",
+      "txHash": "47276A0820FF3B589CD0128704B6D9D4E3EC5863BA5696CAA1D1B301DECF5FA6"
+    },
+    {
+      "step": "seal (buyer → supplier+logistics, hybrid)",
+      "ok": true,
+      "detail": "envelope 3548B for 164B plaintext"
+    },
+    {
+      "step": "open (supplier)",
+      "ok": true,
+      "detail": "plaintext matches=true"
+    },
+    {
+      "step": "open (logistics)",
+      "ok": true,
+      "detail": "plaintext matches=true"
+    },
+    {
+      "step": "negative: non-recipient cannot open",
+      "ok": true,
+      "detail": "refused: QoreSealError: the envelope has no entry for this key"
+    },
+    {
+      "step": "negative: wrong AAD refused",
+      "ok": true,
+      "detail": "refused: QoreSealError: the payload does not authenticate"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+cache/
+artifacts/contracts/**/*.dbg.json
+typechain-types/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+.participants.json
+.participants.*.json
+secrets/
+*.key
+*.mnemonic
+
+# Test reports keep timestamps/tx hashes but no secrets
+!artifacts/
+!artifacts/*.json
+
+# recovery phrases (never commit)
+mnemonics.json

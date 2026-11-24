@@ -1,0 +1,25 @@
+{
+  "network": "qorechain-diana",
+  "evmChainId": 9800,
+  "deployedAt": "2026-11-24T07:12:39.075Z",
+  "deployer": "0xf69bA366e2fF32497662b987983D31239DC07203",
+  "deploymentWindow": {
+    "openTxHash": "B6276E3A442B1504347CA26E1F30C34C80AC461FB65968C56588D7D500373F17",
+    "closeTxHash": "CFF12146964817A6621B1A60D79F6EDF817C3088EEB6C1EAA23909B6A08FB10D",
+    "maxValueUqor": "6360001"
+  },
+  "contracts": {
+    "PqcVerifier": {
+      "address": "0x074d47be5a5922d2c20b551c1512bf5ecbfc1a0a",
+      "txHash": "0xc7dc9de5f39fe83e6bc5dea45efa49ea9ecbaec7e5c6188f6bdc870fef4be5f8"
+    },
+    "CoordinationRegistry": {
+      "address": "0xee05242670b98dee471e67e7b228e33b472eba5f",
+      "txHash": "0x2e978a595e8dbcb7a8804d133e824bde91bdd7126235daf4e10571a2f362711b"
+    },
+    "WindowTarget": {
+      "address": "0x59675089090fbf93f62567500ffb4fd418728f99",
+      "txHash": "0xe3772837c91ff3699f7bfb7b0361717140a030136ba8cd6fe2aa7a11e8725311"
+    }
+  }
+}

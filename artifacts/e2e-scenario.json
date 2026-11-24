@@ -1,0 +1,158 @@
+{
+  "agreementKey": "1",
+  "agreementId": "QC-POC-001",
+  "participants": [
+    "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
+    "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D"
+  ],
+  "currentVersion": 2,
+  "state": 4,
+  "stateName": "Completed",
+  "createdAt": "1795504421",
+  "disputeReason": "",
+  "currentCommitment": "0xc4e685a62ae42fb7cea894f1deffca49453076131c33652aa4d6369fae3ad4c4",
+  "approvalCount": 3,
+  "steps": [
+    {
+      "step": "open window (buyer)",
+      "ok": true,
+      "detail": "blocks=1200 maxTxs=12 maxValue=5000000uqor targets=[registry]",
+      "txHash": "3A9E43825756234DDD06076DE2E77778F8CF35E9EEC64647C5E4FDCDA66AD57E"
+    },
+    {
+      "step": "open window (supplier)",
+      "ok": true,
+      "detail": "blocks=1200 maxTxs=12 maxValue=5000000uqor targets=[registry]",
+      "txHash": "5E705EFE1881CD41322113C4B78B0CC817029BCC0A57B9FA507BC79D8A7DCDBC"
+    },
+    {
+      "step": "open window (logistics)",
+      "ok": true,
+      "detail": "blocks=1200 maxTxs=12 maxValue=5000000uqor targets=[registry]",
+      "txHash": "0B9A0673F6CE8A8101CB2D34DE21982FEADE7E76411C18D2DE2639414601319B"
+    },
+    {
+      "step": "commitment v1 (SHAKE-256)",
+      "ok": true,
+      "detail": "commitment=0x68eef6cc2c88a750b2f1d07ec8b3a0c116c0fa37a455fbe8c07451dbe4386a47"
+    },
+    {
+      "step": "buyer creates agreement v1",
+      "ok": true,
+      "detail": "agreementKey=1",
+      "txHash": "0x99b7a6d6b8d2b46ba856b91ff84608bf19068e9a57badaecfe42c27e3ec86621",
+      "gasUsed": "500000"
+    },
+    {
+      "step": "approve v1 (buyer)",
+      "ok": true,
+      "detail": "localVerify=true contractMsgMatches=true",
+      "txHash": "0xc6d297175c2b51087e841fd5ff2b0248362d043451c2735de41587ef7e509e04",
+      "gasUsed": "500000"
+    },
+    {
+      "step": "approve v1 (supplier)",
+      "ok": true,
+      "detail": "localVerify=true contractMsgMatches=true",
+      "txHash": "0xcff871ffa2aeee1712107d7107bfa40d0a8ce8f54e7c83160b520cc5f779d4d5",
+      "gasUsed": "500000"
+    },
+    {
+      "step": "approve v1 (logistics)",
+      "ok": true,
+      "detail": "localVerify=true contractMsgMatches=true",
+      "txHash": "0x91fdacfc1165e0d19202a44ec8499eea7e5ce008aaad558aced2efe025f3a0e1",
+      "gasUsed": "500000"
+    },
+    {
+      "step": "agreement active",
+      "ok": true,
+      "detail": "state=Active version=1"
+    },
+    {
+      "step": "logistics reports delivery: 92 of 100 units confirmed",
+      "ok": true,
+      "detail": "reason=delivery-confirmed-92-of-100",
+      "txHash": "0x790896138b70e2decf6c46fe4e80626fd0bdf0e4b89329f9e386eeb6f627d5ec",
+      "gasUsed": "500000"
+    },
+    {
+      "step": "agreement disputed",
+      "ok": true,
+      "detail": "reason=delivery-confirmed-92-of-100 disputeNonce=1"
+    },
+    {
+      "step": "unanimous resolution: renegotiate (stays Disputed)",
+      "ok": true,
+      "detail": "all 3 ML-DSA resolution signatures verified on-chain",
+      "txHash": "0x06b19e7bf797df846935967f0c95f4baeb4771a6b55072e48efde1139d003acf",
+      "gasUsed": "571774"
+    },
+    {
+      "step": "amend to v2 (92 units / 4600 USDC)",
+      "ok": true,
+      "detail": "commitment=0xc4e685a62ae42fb7cea894f1deffca49453076131c33652aa4d6369fae3ad4c4",
+      "txHash": "0xecf20f016780df8b0b285a32e137b0f331193c03de65cb58c19ba6bc6c0bc1e1",
+      "gasUsed": "500000"
+    },
+    {
+      "step": "v1 approvals invalidated",
+      "ok": true,
+      "detail": "version=2 approvals=0 state=PendingApprovals"
+    },
+    {
+      "step": "approve v2 (buyer)",
+      "ok": true,
+      "detail": "contractMsgMatches=true",
+      "txHash": "0x1ca33accfde151a23ac48391a9f1dbaa8eaf82f3bffdd11d5295c2fab3340f65",
+      "gasUsed": "500000"
+    },
+    {
+      "step": "approve v2 (supplier)",
+      "ok": true,
+      "detail": "contractMsgMatches=true",
+      "txHash": "0x20c8cef7b14eb37b00bc434c3d2a356cf0873ab06a4340cdc35a08029b4ecb71",
+      "gasUsed": "500000"
+    },
+    {
+      "step": "approve v2 (logistics)",
+      "ok": true,
+      "detail": "contractMsgMatches=true",
+      "txHash": "0xe29b97abb8201d844a6efbaaf8e69da304bbf0b71faf2b00b4faf94ca9ee6cc9",
+      "gasUsed": "500000"
+    },
+    {
+      "step": "agreement active again",
+      "ok": true,
+      "detail": "state=Active version=2"
+    },
+    {
+      "step": "confirm completion (buyer)",
+      "ok": true,
+      "detail": "version=2",
+      "txHash": "0xc852a4fb46c29539b33827f95c6eb52f3751ebd3cf51f23534fb7bff3bca6c72",
+      "gasUsed": "500000"
+    },
+    {
+      "step": "confirm completion (supplier)",
+      "ok": true,
+      "detail": "version=2",
+      "txHash": "0xd60b0ed171c5677c69e030a814417e94ccb06dc6dce5997c11ad82ef1dc9706f",
+      "gasUsed": "500000"
+    },
+    {
+      "step": "confirm completion (logistics)",
+      "ok": true,
+      "detail": "version=2",
+      "txHash": "0x32204ee737b39fe946ea3a0363360603c2838da673693c8ca128b58d7de6d5a1",
+      "gasUsed": "500000"
+    },
+    {
+      "step": "agreement completed",
+      "ok": true,
+      "detail": "state=Completed version=2"
+    }
+  ],
+  "finishedAt": "2026-11-24T07:14:28.131Z"
+}

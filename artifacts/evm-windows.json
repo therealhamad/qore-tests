@@ -1,0 +1,83 @@
+{
+  "updatedAt": "2026-11-23T13:31:02.561Z",
+  "windows": [
+    {
+      "role": "buyer",
+      "evmAddress": "0x58300b10e6FfDeB858FB1F04d215404852C6B0b0",
+      "openTxHash": "F8B0B0D7650B621142E3106E99D5B9EB4EA39F22E8309B8A5E0BFF5F06B0F431",
+      "openHeight": 10616836,
+      "window": {
+        "found": true,
+        "live": true,
+        "expiryHeight": "10617436",
+        "maxTxs": "8",
+        "maxValue": "500000",
+        "allowedTargets": [
+          "0xe3142dd89756919acff6f47dc8e15d9b14108e34"
+        ],
+        "nativeOnly": false
+      },
+      "evmNonceAfterOpen": 30,
+      "evmTxHash": "0x85545b7dee4b24379bfa9991082d7b13763a5d60b9fd2342a70f7346c8225ea8",
+      "evmTxStatus": "success",
+      "evmTxGas": "60000",
+      "unauthorizedTarget": {
+        "refused": true,
+        "rejectionReason": "EVM authorisation window for qor1tqcqky8xll0tsk8mruzdy92qfpfvdv9s6xadzw does not admit this transaction: the window does not list 0x000000000000000000000000000000000000dEaD as an allowed recipient: EVM authorisation window exhausted: EVM authorisation window exhausted [cosmossdk.io/errors@v1.0.2/errors.go:77]",
+        "raw": "TransactionExecutionError: Missing or invalid parameters.\nDouble check you have provided the correct parameters.\n\nURL: https://evm-testnet.qore.host\nRequest body: {\"method\":\"eth_sendRawTransaction\",\"params\":[\"0x02f86e8226481f8502e90edd00853b5f2f360082520894000000000000000000000000000000000000dead8080c080a035c194db8ecec12fe8934d0eb45a07d0dbdcfbaaec3a2f327aa02f1ffb0c68fda0499ca659e5f6b40c2a7cf652e811535ff8f6cf03b23e799d4f097394da4b3fa9\"]}\n \nRequest Arguments:\n  from:   0x58300b10e6FfDeB858FB1F04d215404852C6B0b0\n  to:     0x000000000000000000000000000000000000dEaD\n  gas:    21000\n  nonce:  31\n\nDetails: failed to broadcast transaction: the EVM authorisation window for qor1tqcqky8xll0tsk8mruzdy92qfpfvdv9s6xadzw does not admit this transaction: the window does not list 0x000000000000000000000000000000000000dEaD as an allowed recipient: EVM authorisation window exhausted: EVM authorisation window exhausted [cosmossdk.io/errors@v1.0.2/errors.go:77]\nVersion: viem@2.58.4\n| cause.details: failed to broadcast transaction: the EVM authorisation window for qor1tqcqky8xll0tsk8mruzdy92qfpfvdv9s6xadzw does not admit this transaction: the window does not list 0x000000000000000000000000000000000000dE"
+      }
+    },
+    {
+      "role": "supplier",
+      "evmAddress": "0xfcF7b980817D6C383396c23d97a2FfAD4F6c68f7",
+      "openTxHash": "82B241515A8B05D117D5A4E3E2A16FD23B6D7A0099E3F82F442D13BB7B6CDF28",
+      "openHeight": 10616842,
+      "window": {
+        "found": true,
+        "live": true,
+        "expiryHeight": "10617442",
+        "maxTxs": "8",
+        "maxValue": "500000",
+        "allowedTargets": [
+          "0xe3142dd89756919acff6f47dc8e15d9b14108e34"
+        ],
+        "nativeOnly": false
+      },
+      "evmNonceAfterOpen": 13,
+      "evmTxHash": "0x5f03fe53427e1dc4040b5862a8eb7fcc76a7cc2f7ea2e055a0f876e34d4f0cfa",
+      "evmTxStatus": "success",
+      "evmTxGas": "60000",
+      "unauthorizedTarget": {
+        "refused": true,
+        "rejectionReason": "EVM authorisation window for qor1lnmmnqyp04krsvukcg7e0ghl448kc68h30y0q3 does not admit this transaction: the window does not list 0x000000000000000000000000000000000000dEaD as an allowed recipient: EVM authorisation window exhausted: EVM authorisation window exhausted [cosmossdk.io/errors@v1.0.2/errors.go:77]",
+        "raw": "TransactionExecutionError: Missing or invalid parameters.\nDouble check you have provided the correct parameters.\n\nURL: https://evm-testnet.qore.host\nRequest body: {\"method\":\"eth_sendRawTransaction\",\"params\":[\"0x02f86e8226480e8502e90edd00853b5f2f360082520894000000000000000000000000000000000000dead8080c080a008537c84f1951a4a3723425e027004eca6291c348bf286569c9662f2ee124f6ea0544c4ef5a309463320bf2b683653cc66505f1db1f254526fb3aa8837de9943da\"]}\n \nRequest Arguments:\n  from:   0xfcF7b980817D6C383396c23d97a2FfAD4F6c68f7\n  to:     0x000000000000000000000000000000000000dEaD\n  gas:    21000\n  nonce:  14\n\nDetails: failed to broadcast transaction: the EVM authorisation window for qor1lnmmnqyp04krsvukcg7e0ghl448kc68h30y0q3 does not admit this transaction: the window does not list 0x000000000000000000000000000000000000dEaD as an allowed recipient: EVM authorisation window exhausted: EVM authorisation window exhausted [cosmossdk.io/errors@v1.0.2/errors.go:77]\nVersion: viem@2.58.4\n| cause.details: failed to broadcast transaction: the EVM authorisation window for qor1lnmmnqyp04krsvukcg7e0ghl448kc68h30y0q3 does not admit this transaction: the window does not list 0x000000000000000000000000000000000000dE"
+      }
+    },
+    {
+      "role": "logistics",
+      "evmAddress": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+      "openTxHash": "A7E55D17CA69765F88D15092542B09B2B48C057CBA6E36D83EF442ACA4EC8219",
+      "openHeight": 10616848,
+      "window": {
+        "found": true,
+        "live": true,
+        "expiryHeight": "10617448",
+        "maxTxs": "8",
+        "maxValue": "500000",
+        "allowedTargets": [
+          "0xe3142dd89756919acff6f47dc8e15d9b14108e34"
+        ],
+        "nativeOnly": false
+      },
+      "evmNonceAfterOpen": 12,
+      "evmTxHash": "0x0af0881d07d070cfbd0e50260342f09d50b90958b8f8d60b08941f6795731765",
+      "evmTxStatus": "success",
+      "evmTxGas": "60000",
+      "unauthorizedTarget": {
+        "refused": true,
+        "rejectionReason": "EVM authorisation window for qor1p846eh7a4gx2mxhwcnq0lw5qkg4vgucd2nstfu does not admit this transaction: the window does not list 0x000000000000000000000000000000000000dEaD as an allowed recipient: EVM authorisation window exhausted: EVM authorisation window exhausted [cosmossdk.io/errors@v1.0.2/errors.go:77]",
+        "raw": "TransactionExecutionError: Missing or invalid parameters.\nDouble check you have provided the correct parameters.\n\nURL: https://evm-testnet.qore.host\nRequest body: {\"method\":\"eth_sendRawTransaction\",\"params\":[\"0x02f86e8226480d8502e90edd00853b5f2f360082520894000000000000000000000000000000000000dead8080c080a064b8cd3658f6848bb99905a6bcead09a8692da6a2bc8dc0104a0344298acf021a0714740e103abff3dc565be8d8c6b0a66849a57a3113afe1e7c832962862a1ab9\"]}\n \nRequest Arguments:\n  from:   0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D\n  to:     0x000000000000000000000000000000000000dEaD\n  gas:    21000\n  nonce:  13\n\nDetails: failed to broadcast transaction: the EVM authorisation window for qor1p846eh7a4gx2mxhwcnq0lw5qkg4vgucd2nstfu does not admit this transaction: the window does not list 0x000000000000000000000000000000000000dEaD as an allowed recipient: EVM authorisation window exhausted: EVM authorisation window exhausted [cosmossdk.io/errors@v1.0.2/errors.go:77]\nVersion: viem@2.58.4\n| cause.details: failed to broadcast transaction: the EVM authorisation window for qor1p846eh7a4gx2mxhwcnq0lw5qkg4vgucd2nstfu does not admit this transaction: the window does not list 0x000000000000000000000000000000000000dE"
+      }
+    }
+  ]
+}

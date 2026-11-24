@@ -1,0 +1,38 @@
+{
+  "updatedAt": "2026-11-23T13:23:01.253Z",
+  "transactions": [
+    {
+      "role": "buyer",
+      "qorAddress": "qor1tqcqky8xll0tsk8mruzdy92qfpfvdv9s6xadzw",
+      "localVerification": {
+        "valid": true,
+        "corruptedRejected": true
+      },
+      "txHash": "6B470C880355FF344747D1080F900C58F037AB97C2AD4A6D21218A8BCF1DD381",
+      "height": 10616511,
+      "gasUsed": 188773
+    },
+    {
+      "role": "supplier",
+      "qorAddress": "qor1lnmmnqyp04krsvukcg7e0ghl448kc68h30y0q3",
+      "localVerification": {
+        "valid": true,
+        "corruptedRejected": true
+      },
+      "txHash": "CF1B2569BE7A67C1570C0B89CCFD7EE14ACF10A558FC0ADF5226A44E00B5C494",
+      "height": 10616513,
+      "gasUsed": 188827
+    },
+    {
+      "role": "logistics",
+      "qorAddress": "qor1p846eh7a4gx2mxhwcnq0lw5qkg4vgucd2nstfu",
+      "localVerification": {
+        "valid": true,
+        "corruptedRejected": true
+      },
+      "txHash": "52B135D654CF0D730E1E871E9C61FB354327B61A78D9B969904A8238935656D4",
+      "height": 10616515,
+      "gasUsed": 188977
+    }
+  ]
+}

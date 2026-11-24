@@ -1,0 +1,57 @@
+{
+  "network": "qorechain-diana",
+  "evmChainId": 9800,
+  "endpoints": {
+    "nativeChainId": "qorechain-diana",
+    "evmChainId": 9800,
+    "rest": "https://api-testnet.qore.host",
+    "rpc": "https://rpc-testnet.qore.host",
+    "evmRpc": "https://evm-testnet.qore.host",
+    "denom": "uqor",
+    "bech32Prefix": "qor"
+  },
+  "startedAt": "2026-11-23T09:50:26.638Z",
+  "finishedAt": "2026-11-23T09:50:34.897Z",
+  "checks": [
+    {
+      "name": "RPC connection",
+      "pass": true,
+      "detail": "https://evm-testnet.qore.host"
+    },
+    {
+      "name": "Chain ID",
+      "pass": true,
+      "detail": "eth_chainId=0x2648 (9800=match)"
+    },
+    {
+      "name": "Latest block",
+      "pass": true,
+      "detail": "height=10607586 hash=0x753f80f48dbe251019ef63c42aa19ba7dd108586e2018afcb72a62193c557c8c ts=0x6b040c61"
+    },
+    {
+      "name": "active_static_precompiles",
+      "pass": true,
+      "detail": "[\"0x0000000000000000000000000000000000000901\",\"0x0000000000000000000000000000000000000C01\",\"0x0000000000000000000000000000000000000a01\",\"0x0000000000000000000000000000000000000a02\"]"
+    },
+    {
+      "name": "PQC key status precompile (0x0A02)",
+      "pass": true,
+      "detail": "unregistered account → registered=false algo=0 pubkeyLen=0 possessionProven=false"
+    },
+    {
+      "name": "ML-DSA verification precompile (0x0A01)",
+      "pass": true,
+      "detail": "valid sig → true; tampered message → false (expected false)"
+    },
+    {
+      "name": "PQC key registry REST route",
+      "pass": true,
+      "detail": "/qorechain/pqc/v1/account/... → {\"found\":true,\"account\":{\"address\":\"qor1npvwllfr9dqr8erajqqr6s0vxnk2ak55am9g2c\",\"public_key\":\"xJuNBb0LAZuPqgn9XCpEgo4mJ6"
+    },
+    {
+      "name": "EVM window REST route",
+      "pass": true,
+      "detail": "{\"found\":true,\"live\":false,\"opened_height\":\"8993429\",\"expiry_height\":\"9000629\",\"max_txs\":\"20\",\"used_txs\":\"5\",\"max_value\":\"1000000\",\"used_value\":\"580001\",\"remain"
+    }
+  ]
+}

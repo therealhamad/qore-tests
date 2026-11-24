@@ -1,0 +1,13 @@
+{
+  "ranAt": "2026-11-24T07:15:26.194Z",
+  "registry": "0xee05242670b98dee471e67e7b228e33b472eba5f",
+  "agreement1Key": 1,
+  "agreement2Key": "2",
+  "replaySignatureHex": "0x5a2bade261d2583ab3…(4627 bytes, identical to the agreement-1 approval)",
+  "replayTxHash": "0x00dfd4d00075ababdfb7b9e7fce5ab20186a5e88119d2e2d4a41c8b1007478de",
+  "replayRejected": true,
+  "controlTxHash": "0x2794a268cf683e4dd6db1f7fc875569f46786cfff22ec2f65522214608836c84",
+  "controlAccepted": true,
+  "agreement2StateAfter": "PendingApprovals",
+  "verdict": "PASS: replay rejected, fresh signature accepted"
+}

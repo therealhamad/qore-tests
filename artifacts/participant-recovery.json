@@ -1,0 +1,23 @@
+{
+  "recoveredAt": "2026-11-23T13:37:01.876Z",
+  "roles": [
+    {
+      "role": "buyer",
+      "evmAddress": "0xf69bA366e2fF32497662b987983D31239DC07203",
+      "qorAddress": "qor176d6xehzlueyjanzhxres0f3ywwuqusrtte9u2",
+      "fundingTx": "100D5D2F9FBE83260F1E52FF714DD60D61CC98C90E75698FAC8B8D0E3A3B0905",
+      "registrationTx": "DB335AF0B6C21DD687842916743BA9EF9E5D518FD66A0B9C8E8C5C87EA38C43F",
+      "sanityTx": "18DBC04352AF8533F38D3AE3B835F0E759AC977BECC77219860BBA35D0DFE8A8",
+      "possessionProven": true
+    },
+    {
+      "role": "supplier",
+      "evmAddress": "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
+      "qorAddress": "qor1pj6r23z7dkxw8m67caxe2aksmh2dv0qamc25sl",
+      "fundingTx": "F04E6544A4EE74BF9BAA7E657E641CCF6F1571797C020F72565949DF774CCDB7",
+      "registrationTx": "2ED68E5E2D89217BE471F5C4140E9CE6009413C8EC9D0CBF7722E283114F2D5B",
+      "sanityTx": "2478CEBE5E0F3BC9244561A51C7E3F41F94D57B613999089DC242512C9E0AA70",
+      "possessionProven": true
+    }
+  ]
+}

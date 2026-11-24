@@ -1,0 +1,56 @@
+{
+  "updatedAt": "2026-11-23T13:21:40.539Z",
+  "registrations": [
+    {
+      "role": "buyer",
+      "qorAddress": "qor1tqcqky8xll0tsk8mruzdy92qfpfvdv9s6xadzw",
+      "preStatus": {
+        "registered": true,
+        "hasPubkey": true
+      },
+      "registration": {
+        "alreadyRegistered": true,
+        "keyMatches": true
+      },
+      "postStatus": {
+        "registered": true,
+        "algorithmId": 1,
+        "pubkeyMatches": true
+      }
+    },
+    {
+      "role": "supplier",
+      "qorAddress": "qor1lnmmnqyp04krsvukcg7e0ghl448kc68h30y0q3",
+      "preStatus": {
+        "registered": true,
+        "hasPubkey": true
+      },
+      "registration": {
+        "alreadyRegistered": true,
+        "keyMatches": true
+      },
+      "postStatus": {
+        "registered": true,
+        "algorithmId": 1,
+        "pubkeyMatches": true
+      }
+    },
+    {
+      "role": "logistics",
+      "qorAddress": "qor1p846eh7a4gx2mxhwcnq0lw5qkg4vgucd2nstfu",
+      "preStatus": {
+        "registered": true,
+        "hasPubkey": true
+      },
+      "registration": {
+        "alreadyRegistered": true,
+        "keyMatches": true
+      },
+      "postStatus": {
+        "registered": true,
+        "algorithmId": 1,
+        "pubkeyMatches": true
+      }
+    }
+  ]
+}
