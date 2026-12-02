@@ -380,7 +380,7 @@ export function NetworkSecurityScreen() {
 
                 <p className="mt-3 text-[12px]">
                   <Link
-                    href="/participants"
+                    href="/app/participants"
                     className="text-info underline-offset-2 hover:underline"
                   >
                     Full participant directory — per-agreement roles, approval and

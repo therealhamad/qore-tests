@@ -83,7 +83,7 @@ export function InboxActionCard({ action }: { action: InboxAction }) {
           {action.others.map((o) => `${o.label} (${titleCase(o.role)})`).join(" · ")}
         </p>
         <Link
-          href={`/agreements/${action.agreementKey}`}
+          href={`/app/agreements/${action.agreementKey}`}
           className="btn-hard inline-flex shrink-0 items-center gap-1.5 bg-ink px-3 py-1.5 text-[12px] font-medium text-white"
         >
           Open agreement
@@ -110,7 +110,7 @@ export function CompletedActionRow({ action }: { action: CompletedAction }) {
         </span>
       )}
       <Link
-        href={`/agreements/${action.agreementKey}`}
+        href={`/app/agreements/${action.agreementKey}`}
         className="text-[11.5px] text-info underline-offset-2 hover:underline"
       >
         View

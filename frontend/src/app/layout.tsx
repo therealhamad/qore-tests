@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { IdentityProvider } from "@/lib/client/identity";
-import { AppShell } from "@/components/shell/AppShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "QoreChain Coordination",
+  metadataBase: new URL("http://localhost:3003"),
+  title: {
+    default: "Qord — Agreements don't end at approval",
+    template: "%s · Qord",
+  },
   description:
-    "Multi-party commercial coordination workspace on QoreChain Diana — post-quantum agreement lifecycle.",
+    "Qord helps multiple parties coordinate agreements across approvals, disputes, amendments and completion, with a verifiable lifecycle recorded on QoreChain.",
 };
 
 export default function RootLayout({
@@ -17,9 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
-        <IdentityProvider>
-          <AppShell>{children}</AppShell>
-        </IdentityProvider>
+        <IdentityProvider>{children}</IdentityProvider>
       </body>
     </html>
   );

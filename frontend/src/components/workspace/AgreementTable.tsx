@@ -162,7 +162,7 @@ export function AgreementTable({
                   "cursor-pointer border-b border-line transition-colors last:border-b-0 hover:bg-canvas",
                   density === "compact" ? "py-1" : "",
                 ].join(" ")}
-                onClick={() => (window.location.href = `/agreements/${a.key}`)}
+                onClick={() => (window.location.href = `/app/agreements/${a.key}`)}
               >
                 <td className={["max-w-[240px] px-4", density === "compact" ? "py-1.5" : "py-3"].join(" ")}>
                   <p className="truncate font-medium text-ink">{a.title}</p>
@@ -211,7 +211,7 @@ export function AgreementTable({
         {rows.map((a) => (
           <li key={a.key}>
             <Link
-              href={`/agreements/${a.key}`}
+              href={`/app/agreements/${a.key}`}
               className="block border border-line bg-surface px-4 py-3.5 transition-colors hover:border-ink"
             >
               <div className="flex items-start justify-between gap-3">

@@ -150,7 +150,7 @@ function CreateWizard() {
     if (res.ok && res.agreementKey) {
       setResult(res);
       const key = res.agreementKey;
-      setTimeout(() => router.push(`/agreements/${key}`), 1600);
+      setTimeout(() => router.push(`/app/agreements/${key}`), 1600);
     } else {
       setError(res.error ?? "Agreement creation failed.");
     }

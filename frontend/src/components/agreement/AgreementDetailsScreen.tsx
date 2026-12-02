@@ -97,7 +97,7 @@ export function AgreementDetailsScreen({ agreementKey }: { agreementKey: string 
 
         <div className="px-5 py-6 lg:px-8">
           <Link
-            href="/agreements"
+            href="/app/agreements"
             className="mb-5 inline-flex items-center gap-1.5 text-[12.5px] text-ink-secondary transition-colors hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />

@@ -267,7 +267,7 @@ function ActivityRow({
               Commitment values are shown on the agreement&apos;s version history.
             </span>
             <Link
-              href={`/agreements/${event.agreementKey}`}
+              href={`/app/agreements/${event.agreementKey}`}
               className="text-[12px] font-medium text-info underline-offset-2 hover:underline"
             >
               Open agreement →

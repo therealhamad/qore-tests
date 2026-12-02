@@ -54,7 +54,7 @@ export function AgreementsScreen() {
         kicker="Workspace"
         title="Agreements"
         description="Every agreement registered on the CoordinationRegistry, with its live lifecycle state and commitment-verified commercial value."
-        action={{ label: "Create agreement", href: "/agreements/new", icon: <FilePlus2 className="h-4 w-4" strokeWidth={2} /> }}
+        action={{ label: "Create agreement", href: "/app/agreements/new", icon: <FilePlus2 className="h-4 w-4" strokeWidth={2} /> }}
         aside={
           <div className="text-right">
             <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">

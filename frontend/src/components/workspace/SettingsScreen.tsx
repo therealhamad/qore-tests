@@ -142,7 +142,7 @@ export function SettingsScreen() {
             {/* D. About */}
             <Section title="About" label="Application">
               <dl className="grid grid-cols-1 gap-x-8 gap-y-2 px-4 py-3.5 text-[12.5px] sm:grid-cols-2">
-                <Row label="Application" value="QoreChain Coordination Workspace" />
+                <Row label="Application" value="Qord — agreement coordination workspace" />
                 <Row label="Environment" value={network?.environment ?? "…"} mono />
                 <Row label="Network" value={network ? `${network.chainName} · EVM ${network.chainId}` : "…"} mono />
                 <Row label="Backend POC" value="Multi-party PQ coordination engine (Hardhat)" />
@@ -183,7 +183,7 @@ export function SettingsScreen() {
                 ) : (
                   <p className="text-[12.5px] leading-relaxed text-ink-secondary">
                     No participant connected.{" "}
-                    <Link href="/participants" className="text-info underline-offset-2 hover:underline">
+                    <Link href="/app/participants" className="text-info underline-offset-2 hover:underline">
                       Open the participant directory
                     </Link>{" "}
                     to review identities and switch.
@@ -199,7 +199,7 @@ export function SettingsScreen() {
                   </p>
                 </div>
                 <Link
-                  href="/participants"
+                  href="/app/participants"
                   className="btn-hard mt-3 inline-flex w-full items-center justify-center gap-2 bg-ink px-4 py-2 text-[13px] font-medium text-white"
                 >
                   <ShieldCheck className="h-4 w-4" strokeWidth={2} />

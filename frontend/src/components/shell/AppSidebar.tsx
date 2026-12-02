@@ -29,16 +29,16 @@ interface NavItem {
 }
 
 const WORKSPACE: NavItem[] = [
-  { label: "Overview", href: "/", icon: LayoutDashboard },
-  { label: "Agreements", href: "/agreements", icon: FileSignature },
-  { label: "Approvals & Inbox", href: "/approvals", icon: Inbox },
-  { label: "Participants", href: "/participants", icon: Users },
+  { label: "Overview", href: "/app", icon: LayoutDashboard },
+  { label: "Agreements", href: "/app/agreements", icon: FileSignature },
+  { label: "Approvals & Inbox", href: "/app/approvals", icon: Inbox },
+  { label: "Participants", href: "/app/participants", icon: Users },
 ];
 
 const SYSTEM: NavItem[] = [
-  { label: "Activity", href: "/activity", icon: Activity },
-  { label: "Network & Security", href: "/network", icon: ShieldCheck },
-  { label: "Settings", href: "/settings", icon: Settings },
+  { label: "Activity", href: "/app/activity", icon: Activity },
+  { label: "Network & Security", href: "/app/network", icon: ShieldCheck },
+  { label: "Settings", href: "/app/settings", icon: Settings },
 ];
 
 function NavSection({
@@ -60,8 +60,8 @@ function NavSection({
       <ul className="space-y-0.5">
         {items.map((item) => {
           const active =
-            item.href === "/"
-              ? pathname === "/"
+            item.href === "/app"
+              ? pathname === "/app"
               : pathname.startsWith(item.href);
           const Icon = item.icon;
           return (
@@ -103,10 +103,10 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { prefs } = usePreferences();
   const brandHref =
     prefs.defaultLanding === "agreements"
-      ? "/agreements"
+      ? "/app/agreements"
       : prefs.defaultLanding === "approvals"
-        ? "/approvals"
-        : "/";
+        ? "/app/approvals"
+        : "/app";
 
   return (
     <div className="flex h-full flex-col bg-canvas">
@@ -118,10 +118,10 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
           </span>
           <span>
             <span className="block text-[15px] font-semibold leading-tight tracking-tight text-ink">
-              {prefs.displayName ? prefs.displayName : "QoreChain"}
+              {prefs.displayName ? prefs.displayName : "Qord"}
             </span>
             <span className="block text-[11px] leading-tight text-ink-secondary">
-              {prefs.displayName ? "Coordination Workspace" : "Coordination Workspace"}
+              {prefs.displayName ? "Coordination Workspace" : "Agreement workspace"}
             </span>
           </span>
         </Link>
@@ -191,7 +191,7 @@ export function SidebarShell({ children }: { children: React.ReactNode }) {
           <Hexagon className="h-4 w-4" strokeWidth={2.4} />
           Menu
         </button>
-        <span className="hidden text-[12px] text-ink-secondary sm:inline">QoreChain Coordination</span>
+        <span className="hidden text-[12px] text-ink-secondary sm:inline">Qord</span>
       </div>
 
       {/* Mobile slide-over */}

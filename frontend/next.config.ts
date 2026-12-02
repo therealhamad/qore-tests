@@ -1,6 +1,30 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Legacy workspace deep links (pre-Qord landing page) redirect to /app/*.
+  async redirects() {
+    const routes = [
+      "agreements",
+      "approvals",
+      "participants",
+      "activity",
+      "network",
+      "settings",
+    ];
+    return [
+      // /agreements/... → /app/agreements/... (and the bare routes)
+      ...routes.map((r) => ({
+        source: `/${r}`,
+        destination: `/app/${r}`,
+        permanent: false,
+      })),
+      ...routes.map((r) => ({
+        source: `/${r}/:path*`,
+        destination: `/app/${r}/:path*`,
+        permanent: false,
+      })),
+    ];
+  },
   // The backend's QoreChain SDK stack is Common/ESM-heavy; keep it external so
   // it is required at runtime from backend/node_modules instead of bundled.
   serverExternalPackages: [

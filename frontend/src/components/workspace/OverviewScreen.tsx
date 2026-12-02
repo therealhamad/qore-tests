@@ -66,7 +66,7 @@ export function OverviewScreen() {
         kicker="Workspace"
         title={prefs.displayName ? `${prefs.displayName} — Overview` : "Coordination Overview"}
         description="Multi-party commercial agreements on QoreChain Diana — approvals, disputes, amendments and completion, each authorised independently by every participant."
-        action={{ label: "Create agreement", href: "/agreements/new", icon: <FilePlus2 className="h-4 w-4" strokeWidth={2} /> }}
+        action={{ label: "Create agreement", href: "/app/agreements/new", icon: <FilePlus2 className="h-4 w-4" strokeWidth={2} /> }}
         aside={
           <div className="text-right">
             <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">
@@ -133,7 +133,7 @@ export function OverviewScreen() {
                       </h2>
                     </div>
                     <Link
-                      href="/approvals"
+                      href="/app/approvals"
                       className="text-[12px] text-ink-secondary underline-offset-2 hover:text-ink hover:underline"
                     >
                       Full inbox
@@ -154,7 +154,7 @@ export function OverviewScreen() {
                       {attention.slice(0, 5).map((a) => (
                         <li key={`${a.agreementKey}-${a.kind}`}>
                           <Link
-                            href={`/agreements/${a.agreementKey}`}
+                            href={`/app/agreements/${a.agreementKey}`}
                             className="flex items-center gap-3 border border-line bg-surface px-4 py-3 transition-colors hover:border-ink"
                           >
                             <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-line bg-canvas">
@@ -200,7 +200,7 @@ export function OverviewScreen() {
                       </h2>
                     </div>
                     <Link
-                      href="/agreements"
+                      href="/app/agreements"
                       className="text-[12px] text-ink-secondary underline-offset-2 hover:text-ink hover:underline"
                     >
                       All agreements
@@ -212,7 +212,7 @@ export function OverviewScreen() {
                       message="Create the first agreement to start coordinating obligations on-chain."
                       action={
                         <Link
-                          href="/agreements/new"
+                          href="/app/agreements/new"
                           className="btn-hard inline-flex items-center gap-2 bg-ink px-4 py-2 text-[13px] font-medium text-white"
                         >
                           <FilePlus2 className="h-4 w-4" strokeWidth={2} />
@@ -225,7 +225,7 @@ export function OverviewScreen() {
                       {recentlyUpdated.map((a) => (
                         <li key={a.key}>
                           <Link
-                            href={`/agreements/${a.key}`}
+                            href={`/app/agreements/${a.key}`}
                             className="flex flex-col gap-1.5 px-4 py-3 transition-colors hover:bg-canvas sm:flex-row sm:items-center sm:gap-x-4"
                           >
                             <div className="min-w-0 flex-1">
@@ -275,7 +275,7 @@ export function OverviewScreen() {
                           <div className="min-w-0 flex-1">
                             <p className="text-[12.5px] font-medium text-ink">{e.label}</p>
                             <p className="truncate text-[11px] text-ink-secondary">
-                              <Link href={`/agreements/${e.key}`} className="hover:underline">
+                              <Link href={`/app/agreements/${e.key}`} className="hover:underline">
                                 {e.reference}
                               </Link>
                               {e.actor && (

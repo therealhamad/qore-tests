@@ -131,7 +131,7 @@ export function InboxScreen() {
               Eligibility shown here is derived from live contract state for
               guidance; the backend re-verifies membership and contract state on
               every action.{" "}
-              <Link href="/agreements" className="underline-offset-2 hover:underline">
+              <Link href="/app/agreements" className="underline-offset-2 hover:underline">
                 Back to all agreements
               </Link>
             </p>
