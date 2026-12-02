@@ -13,26 +13,26 @@ declare module "@nomicfoundation/hardhat-ethers/types" {
   getContractFactory(name: 'CoordinationRegistry', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.CoordinationRegistry__factory>
 getContractFactory(name: 'PqcVerifier', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.PqcVerifier__factory>
 getContractFactory(name: 'WindowTarget', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.WindowTarget__factory>
-getContractFactory(name: 'IQorePQC', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.IQorePQC__factory>
 getContractFactory(name: 'PqcVerifierMock', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.PqcVerifierMock__factory>
+getContractFactory(name: 'IQorePQC', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.IQorePQC__factory>
 
   getContractAt(name: 'CoordinationRegistry', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.CoordinationRegistry>
 getContractAt(name: 'PqcVerifier', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.PqcVerifier>
 getContractAt(name: 'WindowTarget', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.WindowTarget>
-getContractAt(name: 'IQorePQC', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.IQorePQC>
 getContractAt(name: 'PqcVerifierMock', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.PqcVerifierMock>
+getContractAt(name: 'IQorePQC', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.IQorePQC>
 
   deployContract(name: 'CoordinationRegistry', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.CoordinationRegistry>
 deployContract(name: 'PqcVerifier', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PqcVerifier>
 deployContract(name: 'WindowTarget', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.WindowTarget>
-deployContract(name: 'IQorePQC', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IQorePQC>
 deployContract(name: 'PqcVerifierMock', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PqcVerifierMock>
+deployContract(name: 'IQorePQC', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IQorePQC>
 
   deployContract(name: 'CoordinationRegistry', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.CoordinationRegistry>
 deployContract(name: 'PqcVerifier', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PqcVerifier>
 deployContract(name: 'WindowTarget', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.WindowTarget>
-deployContract(name: 'IQorePQC', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IQorePQC>
 deployContract(name: 'PqcVerifierMock', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PqcVerifierMock>
+deployContract(name: 'IQorePQC', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IQorePQC>
 
     // default types
     getContractFactory(
