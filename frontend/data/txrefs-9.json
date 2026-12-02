@@ -1,0 +1,18 @@
+[
+  {
+    "txHash": "0x8880b760426576d2af496f0f4b6bd9765d2cedc4e7bd3b2defeaffbc617d56c4",
+    "label": "Agreement created",
+    "kind": "create",
+    "actor": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "blockNumber": "11166538",
+    "recordedAt": "2026-12-02T20:38:01.478Z"
+  },
+  {
+    "txHash": "0x91539ea87d115f2c8ef8c02ef10700a006fcca757312700929f4461a4a77180f",
+    "label": "Version 1 approved",
+    "kind": "approve",
+    "actor": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "blockNumber": "11166554",
+    "recordedAt": "2026-12-02T20:38:24.826Z"
+  }
+]

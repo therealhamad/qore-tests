@@ -138,6 +138,9 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
           <div className="mb-3 rounded-sm border border-line bg-surface px-3 py-2.5">
             <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">
               Connected participant
+              <span className="ml-1.5 border border-line bg-canvas px-1 py-px text-[8.5px] tracking-wider text-ink-secondary">
+                demo
+              </span>
             </p>
             <p className="mt-1 text-[13px] font-medium text-ink">
               {connected.displayName ?? titleCase(connected.role)}

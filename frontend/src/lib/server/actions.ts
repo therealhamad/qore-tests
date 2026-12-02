@@ -124,7 +124,7 @@ interface ReceiptInfo {
   logs: { topics: string[]; data: string }[];
 }
 
-async function waitForReceipt(hash: Hash): Promise<ReceiptInfo> {
+export async function waitForReceipt(hash: Hash): Promise<ReceiptInfo> {
   const cfg = await chainConfig();
   const pc = createPublicClient({ transport: http(cfg.evmRpcUrl) });
   // Bounded wait: if a receipt never arrives (node outage, dropped tx), the
@@ -147,7 +147,7 @@ interface StateAfter {
   actorConfirmed: boolean;
 }
 
-async function readBack(
+export async function readBack(
   key: bigint,
   actor: Address,
 ): Promise<StateAfter> {
@@ -167,7 +167,7 @@ async function readBack(
   };
 }
 
-async function recordTx(
+export async function recordTx(
   agreementKey: string,
   txHash: string,
   label: string,
@@ -721,7 +721,7 @@ async function createAgreement(input: CreateAgreementInput): Promise<ActionResul
 }
 
 /** Map raw RPC/contract errors to operator-readable messages. */
-function humanizeError(raw: string): string {
+export function humanizeError(raw: string): string {
   const m = raw.toLowerCase();
   if (m.includes("authorisation window") || m.includes("authorization window")) {
     return "The chain rejected this transaction: the participant's EVM authorization window is exhausted or expired. Open a new window for the participant and retry.";

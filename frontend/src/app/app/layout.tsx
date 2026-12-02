@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/shell/AppShell";
+import { WalletProvider } from "@/lib/client/wallet";
 
 export const metadata: Metadata = {
   title: "Qord — Workspace",
@@ -11,5 +12,9 @@ export const metadata: Metadata = {
 export default function WorkspaceLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  return <AppShell>{children}</AppShell>;
+  return (
+    <WalletProvider>
+      <AppShell>{children}</AppShell>
+    </WalletProvider>
+  );
 }
