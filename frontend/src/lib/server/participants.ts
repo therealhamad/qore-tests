@@ -29,14 +29,20 @@ export async function getParticipantsDirectory(): Promise<
       const addressLower = p.evmAddress.toLowerCase();
       const pqc = await pqcKeyStatus(p.evmAddress as Address);
 
-      // SHA-256 fingerprint of the ML-DSA public key — a safe identifier that
-      // reveals nothing usable (the key itself is 2 592 bytes of public data).
+      // SHA-256 fingerprint of the keystore's ML-DSA public key — a safe
+      // identifier that reveals nothing usable (the key itself is 2 592 bytes
+      // of public data). Compared against the ON-CHAIN registered key's
+      // fingerprint to prove the local key is the one the chain verifies.
       const fingerprint = p.pqcPublicKey
         ? createHash("sha256")
             .update(Buffer.from(p.pqcPublicKey.slice(2), "hex"))
             .digest("hex")
             .slice(0, 16)
         : null;
+      const keyMatch =
+        fingerprint != null && pqc?.onChainKeyFingerprint != null
+          ? fingerprint === pqc.onChainKeyFingerprint
+          : null;
 
       const involved = agreements.filter((a) =>
         a.participants.some((x) => x.address.toLowerCase() === addressLower),
@@ -77,6 +83,7 @@ export async function getParticipantsDirectory(): Promise<
             }
           : null,
         pqcKeyFingerprint: fingerprint,
+        keyMatch,
         agreements: agreementRoles,
         agreementCount: agreementRoles.length,
       };

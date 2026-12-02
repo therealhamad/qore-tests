@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { FilePlus2, RefreshCw } from "lucide-react";
 import { AppHeader } from "@/components/shell/AppHeader";
@@ -13,6 +13,7 @@ import {
 import { LoadingState, ErrorState } from "@/components/ui/States";
 import { useAgreements } from "@/lib/client/use-agreements";
 import { useIdentity } from "@/lib/client/identity";
+import { usePreferences } from "@/lib/client/preferences";
 import {
   DEFAULT_FILTERS,
   type AgreementFiltersState,
@@ -21,10 +22,20 @@ import { titleCase } from "@/lib/format";
 
 export function AgreementsScreen() {
   const { connected } = useIdentity();
+  const { prefs, ready } = usePreferences();
   const { agreements, error, loading, refresh } = useAgreements(
     connected?.address ?? null,
+    prefs.autoRefresh,
   );
-  const [filters, setFilters] = useState<AgreementFiltersState>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<AgreementFiltersState>({
+    ...DEFAULT_FILTERS,
+    sort: ready ? prefs.defaultSort : DEFAULT_FILTERS.sort,
+  });
+  // Adopt the saved sort once preferences have loaded from storage.
+  useEffect(() => {
+    if (ready) setFilters((f) => ({ ...f, sort: prefs.defaultSort }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
 
   const participantOptions = useMemo(() => {
     const map = new Map<string, string>();
@@ -87,7 +98,7 @@ export function AgreementsScreen() {
               </div>
             </div>
 
-            <AgreementTable agreements={agreements} filters={filters} />
+            <AgreementTable agreements={agreements} filters={filters} density={prefs.density} />
 
             <p className="text-[11px] leading-relaxed text-ink-faint">
               Values are shown only where the application-side terms record

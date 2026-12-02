@@ -14,8 +14,18 @@ export interface NetworkState {
   reachable: boolean;
   chainId: number;
   chainName: string;
+  nativeChainId?: string;
   latestBlock: string | null;
   registryDeployed: boolean;
+  verifierDeployed?: boolean | null;
+  registryCodeHash?: string | null;
+  precompiles?: {
+    pqcVerify: { address: string; referencedByVerifierCode: boolean };
+    pqcKeyStatus: { address: string; referencedByVerifierCode: boolean };
+  } | null;
+  endpoints?: { rest: string; rpc: string; evmRpc: string };
+  environment?: string;
+  checkedAt?: string;
   registryAddress: string;
   verifierAddress: string;
   explorerUrl: string | null;
@@ -152,9 +162,15 @@ export interface WindowStatus {
   address?: string;
   found: boolean;
   live: boolean;
+  openedHeight?: string | null;
   expiryHeight: string;
+  remainingBlocks?: string | null;
   maxTxs: string;
+  usedTxs?: string | null;
+  remainingTxs?: string | null;
   maxValueUqor: string;
+  usedValueUqor?: string | null;
+  remainingValueUqor?: string | null;
   allowedTargets: string[];
   nativeOnly?: boolean;
   error?: string;

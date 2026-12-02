@@ -153,6 +153,8 @@ export interface ParticipantDirectoryEntry {
     algorithm: number | null;
   } | null;
   pqcKeyFingerprint: string | null;
+  /** On-chain registered key matches the keystore key (null when unverifiable). */
+  keyMatch: boolean | null;
   agreements: ParticipantAgreementRole[];
   agreementCount: number;
 }

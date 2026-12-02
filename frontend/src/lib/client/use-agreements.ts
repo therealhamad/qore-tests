@@ -5,7 +5,7 @@ import { fetchAgreementSummaries } from "./api";
 import type { AgreementSummary } from "../types";
 
 /** Workspace agreement list, viewer-aware, with light polling. */
-export function useAgreements(participant: string | null) {
+export function useAgreements(participant: string | null, autoRefresh = true) {
   const [agreements, setAgreements] = useState<AgreementSummary[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);

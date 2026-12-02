@@ -20,6 +20,7 @@ import { LoadingState, ErrorState, EmptyState } from "@/components/ui/States";
 import { useAgreements } from "@/lib/client/use-agreements";
 import { useIdentity } from "@/lib/client/identity";
 import { useNetwork } from "@/lib/client/use-network";
+import { usePreferences } from "@/lib/client/preferences";
 import { deriveInboxActions, provenanceLabel } from "@/lib/shared/inbox";
 import { formatMicros, shortAddress, titleCase } from "@/lib/format";
 
@@ -37,7 +38,8 @@ const EVENT_ICON: Record<string, React.ComponentType<{ className?: string; strok
 export function OverviewScreen() {
   const { connected, address } = useIdentity();
   const { network } = useNetwork();
-  const { agreements, error, loading, refresh } = useAgreements(address);
+  const { prefs } = usePreferences();
+  const { agreements, error, loading, refresh } = useAgreements(address, prefs.autoRefresh);
 
   const metrics = {
     total: agreements.length,
@@ -62,7 +64,7 @@ export function OverviewScreen() {
       <AppHeader crumbs={[{ label: "Overview" }]} />
       <PageHeader
         kicker="Workspace"
-        title="Coordination Overview"
+        title={prefs.displayName ? `${prefs.displayName} — Overview` : "Coordination Overview"}
         description="Multi-party commercial agreements on QoreChain Diana — approvals, disputes, amendments and completion, each authorised independently by every participant."
         action={{ label: "Create agreement", href: "/agreements/new", icon: <FilePlus2 className="h-4 w-4" strokeWidth={2} /> }}
         aside={

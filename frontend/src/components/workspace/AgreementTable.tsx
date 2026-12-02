@@ -132,9 +132,11 @@ export function AgreementFilters({
 export function AgreementTable({
   agreements,
   filters,
+  density = "comfortable",
 }: {
   agreements: AgreementSummary[];
   filters: AgreementFiltersState;
+  density?: "comfortable" | "compact";
 }) {
   const rows = matchesFilters(agreements, filters);
 
@@ -175,10 +177,13 @@ export function AgreementTable({
             {rows.map((a) => (
               <tr
                 key={a.key}
-                className="cursor-pointer border-b border-line transition-colors last:border-b-0 hover:bg-canvas"
+                className={[
+                  "cursor-pointer border-b border-line transition-colors last:border-b-0 hover:bg-canvas",
+                  density === "compact" ? "py-1" : "",
+                ].join(" ")}
                 onClick={() => (window.location.href = `/agreements/${a.key}`)}
               >
-                <td className="max-w-[280px] px-4 py-3">
+                <td className={["max-w-[280px] px-4", density === "compact" ? "py-1.5" : "py-3"].join(" ")}>
                   <p className="truncate font-medium text-ink">{a.title}</p>
                   <p className="font-mono text-[11px] text-ink-secondary">{a.reference}</p>
                 </td>

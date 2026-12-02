@@ -2,6 +2,7 @@
  * Direct contract reads against the deployed CoordinationRegistry + PqcVerifier.
  * Mirrors qore-tests/src/agreements/registry-client.ts — same ABI, same chain.
  */
+import { createHash } from "node:crypto";
 import { createPublicClient, http, parseAbi, type Address } from "viem";
 import { chainConfig } from "./config";
 
@@ -27,6 +28,13 @@ export const REGISTRY_ABI = parseAbi([
 export const VERIFIER_ABI = parseAbi([
   "function keyStatus(address who) view returns (bool registered, uint8 algo, bytes pub, bool proven)",
 ]);
+
+function pubKeyFingerprint(pubHex: string): string {
+  return createHash("sha256")
+    .update(Buffer.from(pubHex.slice(2), "hex"))
+    .digest("hex")
+    .slice(0, 16);
+}
 
 export const REGISTRY_EVENTS_ABI = parseAbi([
   "event AgreementCreated(uint256 indexed agreementKey, string agreementId, bytes32 commitment, uint32 version, address[] participants)",
@@ -215,6 +223,8 @@ export async function pqcKeyStatus(address: Address): Promise<{
   registered: boolean;
   possessionProven: boolean;
   algorithm: number | null;
+  /** SHA-256 fingerprint (16 hex) of the ON-CHAIN registered public key. */
+  onChainKeyFingerprint: string | null;
 } | null> {
   const cfg = await chainConfig();
   try {
@@ -224,7 +234,13 @@ export async function pqcKeyStatus(address: Address): Promise<{
       functionName: "keyStatus",
       args: [address],
     });
-    return { registered: r[0], possessionProven: r[3], algorithm: Number(r[1]) };
+    const pub = r[2] as `0x${string}`;
+    return {
+      registered: r[0],
+      possessionProven: r[3],
+      algorithm: Number(r[1]),
+      onChainKeyFingerprint: pub && pub !== "0x" ? pubKeyFingerprint(pub) : null,
+    };
   } catch {
     return null;
   }

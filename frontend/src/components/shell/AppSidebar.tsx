@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useIdentity } from "@/lib/client/identity";
 import { useNetwork } from "@/lib/client/use-network";
+import { usePreferences } from "@/lib/client/preferences";
 import { shortAddress } from "@/lib/format";
 import { titleCase } from "@/lib/format";
 
@@ -35,9 +36,9 @@ const WORKSPACE: NavItem[] = [
 ];
 
 const SYSTEM: NavItem[] = [
-  { label: "Activity", href: "/activity", icon: Activity, placeholder: true },
-  { label: "Network & Security", href: "/network", icon: ShieldCheck, placeholder: true },
-  { label: "Settings", href: "/settings", icon: Settings, placeholder: true },
+  { label: "Activity", href: "/activity", icon: Activity },
+  { label: "Network & Security", href: "/network", icon: ShieldCheck },
+  { label: "Settings", href: "/settings", icon: Settings },
 ];
 
 function NavSection({
@@ -99,21 +100,28 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const { connected, address } = useIdentity();
   const { network } = useNetwork();
+  const { prefs } = usePreferences();
+  const brandHref =
+    prefs.defaultLanding === "agreements"
+      ? "/agreements"
+      : prefs.defaultLanding === "approvals"
+        ? "/approvals"
+        : "/";
 
   return (
     <div className="flex h-full flex-col bg-canvas">
       {/* Workspace identity */}
       <div className="border-b border-line px-5 py-5">
-        <Link href="/" className="flex items-center gap-2.5" onClick={onNavigate}>
+        <Link href={brandHref} className="flex items-center gap-2.5" onClick={onNavigate}>
           <span className="panel-hard flex h-8 w-8 items-center justify-center bg-accent">
             <Hexagon className="h-4.5 w-4.5 text-ink" strokeWidth={2.4} />
           </span>
           <span>
             <span className="block text-[15px] font-semibold leading-tight tracking-tight text-ink">
-              QoreChain
+              {prefs.displayName ? prefs.displayName : "QoreChain"}
             </span>
             <span className="block text-[11px] leading-tight text-ink-secondary">
-              Coordination Workspace
+              {prefs.displayName ? "Coordination Workspace" : "Coordination Workspace"}
             </span>
           </span>
         </Link>

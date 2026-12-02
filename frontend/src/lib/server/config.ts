@@ -12,6 +12,7 @@ export interface ChainConfig {
   chainName: string;
   evmChainId: number;
   evmRpcUrl: string;
+  rpcUrl: string;
   restUrl: string;
   registryAddress: `0x${string}`;
   verifierAddress: `0x${string}`;
@@ -54,6 +55,7 @@ export async function chainConfig(): Promise<ChainConfig> {
     evmChainId: 9800,
     evmRpcUrl:
       process.env.QORE_EVM_RPC_URL ?? "https://evm-testnet.qore.host",
+    rpcUrl: process.env.QORE_RPC_URL ?? "https://rpc-testnet.qore.host",
     restUrl: process.env.QORE_REST_URL ?? "https://api-testnet.qore.host",
     registryAddress: registry,
     verifierAddress: verifier,
