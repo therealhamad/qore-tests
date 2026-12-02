@@ -5,11 +5,11 @@
  * (the same code path the UI uses) — every step is a real signed transaction
  * with a verified receipt and a contract read-back:
  *
- *   Agreement A ("QC-DEMO-A"): 100 units x $50 USD, fully approved v1,
+ *   Agreement A ("QC-DEMO-A2"): 100 units x $50 USD, fully approved v1,
  *     dispute opened by logistics (delivered-92-of-100) — the live-demo
  *     subject, left in the Disputed state.
  *
- *   Agreement B ("QC-DEMO-B"): identical terms driven through the COMPLETE
+ *   Agreement B ("QC-DEMO-B2"): identical terms driven through the COMPLETE
  *     lifecycle to Completed v2 — the closing reference agreement.
  *
  * The known-good agreement #1 is never touched. All signing uses the
@@ -108,7 +108,7 @@ async function main() {
 
   // ---- Agreement A: the live-demo subject (Disputed, v1 fully approved) ----
   const a = await createAgreement(
-    "QC-DEMO-A",
+    "QC-DEMO-A2",
     "Component A supply agreement",
     "Demo agreement A — prepared in the Disputed state for the live resolution, amendment and fresh-approval walkthrough.",
   );
@@ -124,7 +124,7 @@ async function main() {
 
   // ---- Agreement B: the completed reference (full lifecycle) ---------------
   const b = await createAgreement(
-    "QC-DEMO-B",
+    "QC-DEMO-B2",
     "Component A supply agreement",
     "Demo agreement B — the complete lifecycle reference: approvals, dispute, unanimous renegotiation, amendment, fresh approvals and completion.",
   );
@@ -175,8 +175,8 @@ async function main() {
 
   console.log(`\n=== prep complete: Agreement A key ${keyA} · Agreement B key ${keyB} ===`);
   const out = {
-    agreementA: { key: keyA, reference: "QC-DEMO-A" },
-    agreementB: { key: keyB, reference: "QC-DEMO-B" },
+    agreementA: { key: keyA, reference: "QC-DEMO-A2" },
+    agreementB: { key: keyB, reference: "QC-DEMO-B2" },
     steps,
     finishedAt: new Date().toISOString(),
   };
