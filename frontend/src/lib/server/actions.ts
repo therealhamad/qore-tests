@@ -127,7 +127,9 @@ interface ReceiptInfo {
 async function waitForReceipt(hash: Hash): Promise<ReceiptInfo> {
   const cfg = await chainConfig();
   const pc = createPublicClient({ transport: http(cfg.evmRpcUrl) });
-  const receipt = await pc.waitForTransactionReceipt({ hash });
+  // Bounded wait: if a receipt never arrives (node outage, dropped tx), the
+  // caller gets a truthful error instead of a request that hangs forever.
+  const receipt = await pc.waitForTransactionReceipt({ hash, timeout: 120_000, pollingInterval: 1_000 });
   return {
     status: receipt.status,
     gasUsed: receipt.gasUsed,
@@ -740,5 +742,16 @@ function humanizeError(raw: string): string {
   if (m.includes("signatureinvalid")) return "Signature verification failed on-chain.";
   if (m.includes("emptyreason")) return "The dispute reason tag must not be empty.";
   if (m.includes("insufficient funds")) return "Insufficient testnet balance for gas.";
+  if (
+    m.includes("nonce") ||
+    m.includes("replacement transaction underpriced") ||
+    m.includes("already known") ||
+    m.includes("missing or invalid parameters")
+  ) {
+    return "Another transaction from this participant is still being processed. Wait for it to confirm, then retry — the action was not applied.";
+  }
+  if (m.includes("timeout") || m.includes("receipt")) {
+    return "The transaction did not confirm in time. Check the network page and retry — the action was not applied unless the receipt shows otherwise.";
+  }
   return raw.length > 300 ? raw.slice(0, 300) + "…" : raw;
 }
