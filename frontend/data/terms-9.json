@@ -1,0 +1,33 @@
+[
+  {
+    "agreementId": "QC-WALLET-1796243878904",
+    "version": 1,
+    "buyer": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "supplier": "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
+    "logistics": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "product": "Component D",
+    "quantity": 5,
+    "unitPrice": "100000000",
+    "currency": "USDC",
+    "deliveryDeadline": "2027-09-30",
+    "conditions": "Wallet-signed approval test.",
+    "roleLabels": [
+      "Buyer",
+      "Supplier",
+      "Logistics provider"
+    ],
+    "meta": {
+      "title": "QoreX wallet approval verification",
+      "reference": "QC-WALLET-1796243878904",
+      "category": "Procurement",
+      "description": "Phase 6 wallet-signed approval verification agreement.",
+      "displayNames": {
+        "0xf69bA366e2fF32497662b987983D31239DC07203": "Meridian Fabrication Ltd.",
+        "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D": "Halden Precision Works",
+        "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D": "Corrida Freight Partners"
+      },
+      "createdBy": "0xf69bA366e2fF32497662b987983D31239DC07203",
+      "createdAt": "2026-12-02T20:38:01.476Z"
+    }
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "agreementId": "QC-LIVE-1796206809627",
+    "version": 1,
+    "buyer": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "supplier": "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
+    "logistics": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "product": "Component B",
+    "quantity": 80,
+    "unitPrice": "40000000",
+    "currency": "USDC",
+    "deliveryDeadline": "2027-03-31",
+    "conditions": "Buyer must confirm receipt.",
+    "roleLabels": [
+      "Buyer",
+      "Supplier",
+      "Logistics provider"
+    ],
+    "meta": {
+      "title": "Live lifecycle test agreement",
+      "reference": "QC-LIVE-1796206809627",
+      "category": "Procurement",
+      "description": "Created by the Phase 2 live lifecycle test.",
+      "displayNames": {
+        "0xf69bA366e2fF32497662b987983D31239DC07203": "Meridian Fabrication Ltd.",
+        "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D": "Halden Precision Works",
+        "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D": "Corrida Freight Partners"
+      },
+      "createdBy": "0xf69bA366e2fF32497662b987983D31239DC07203",
+      "createdAt": "2026-12-02T10:20:26.064Z"
+    }
+  },
+  {
+    "agreementId": "QC-LIVE-1796206809627",
+    "version": 2,
+    "buyer": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "supplier": "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
+    "logistics": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "product": "Component B",
+    "quantity": 74,
+    "unitPrice": "40000000",
+    "currency": "USDC",
+    "deliveryDeadline": "2027-03-31",
+    "conditions": "Buyer must confirm receipt.",
+    "roleLabels": [
+      "Buyer",
+      "Supplier",
+      "Logistics provider"
+    ],
+    "meta": {
+      "title": "Live lifecycle test agreement",
+      "reference": "QC-LIVE-1796206809627",
+      "category": "Procurement",
+      "description": "Created by the Phase 2 live lifecycle test.",
+      "displayNames": {
+        "0xf69bA366e2fF32497662b987983D31239DC07203": "Meridian Fabrication Ltd.",
+        "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D": "Halden Precision Works",
+        "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D": "Corrida Freight Partners"
+      },
+      "createdBy": "0xf69bA366e2fF32497662b987983D31239DC07203",
+      "createdAt": "2026-12-02T10:21:12.540Z"
+    }
+  }
+]

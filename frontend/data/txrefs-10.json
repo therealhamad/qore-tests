@@ -1,0 +1,18 @@
+[
+  {
+    "txHash": "0x60e37125bc88be44b5812f69e7bc0b778891b8711a8d53f1919068ca3ed6b12d",
+    "label": "Agreement created",
+    "kind": "create",
+    "actor": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "blockNumber": "11167031",
+    "recordedAt": "2026-12-02T20:50:04.903Z"
+  },
+  {
+    "txHash": "0x762305e7345f90ab9e697058565d0e77256b0d5c5a91f97e5ca84c6f5e852e88",
+    "label": "Version approved (wallet)",
+    "kind": "approve",
+    "actor": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "blockNumber": "11167804",
+    "recordedAt": "2026-12-02T21:08:57.546Z"
+  }
+]

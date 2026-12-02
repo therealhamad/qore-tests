@@ -1,0 +1,12 @@
+[
+  {
+    "agreementKey": "6",
+    "disputeNonce": 1,
+    "category": "Delivery shortfall",
+    "reason": "delivery-confirmed-74-of-80",
+    "evidenceNote": "GRN-LIVE-001 (application-side)",
+    "initiator": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "openedTxHash": "0x9b6680bc01a3df1e46479fbe4aa21712f5dc56f29d9b82466cdb459a9071a34c",
+    "openedAt": "2026-12-02T10:27:25.588Z"
+  }
+]

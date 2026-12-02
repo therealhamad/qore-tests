@@ -1,0 +1,50 @@
+[
+  {
+    "txHash": "0x6e4f861c0963dce6cad83e04e3a9ccc53b3703f3a9f6549d668244c3e8d247a4",
+    "label": "Agreement created",
+    "kind": "create",
+    "actor": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "blockNumber": "11141412",
+    "recordedAt": "2026-12-02T10:24:56.238Z"
+  },
+  {
+    "txHash": "0xe10f7860e867b4e078be57004d0e1d5bc192ad546c387583be4697c8924f8b1f",
+    "label": "Version 1 approved",
+    "kind": "approve",
+    "actor": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "blockNumber": "11141418",
+    "recordedAt": "2026-12-02T10:25:04.114Z"
+  },
+  {
+    "txHash": "0x040a7cbf3b7d894772b2236b9615c4e95029c7a319fb9b33f164337dd1bc8656",
+    "label": "Version 1 approved",
+    "kind": "approve",
+    "actor": "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
+    "blockNumber": "11141421",
+    "recordedAt": "2026-12-02T10:25:08.904Z"
+  },
+  {
+    "txHash": "0xbf90f201c8f1124ff82966250a6448b9b9ec31200212d3f86ad259f691d6a4ed",
+    "label": "Version 1 approved",
+    "kind": "approve",
+    "actor": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "blockNumber": "11141424",
+    "recordedAt": "2026-12-02T10:25:13.632Z"
+  },
+  {
+    "txHash": "0x0fa354462543610e22c601d8ea7360badade3c8b306c141f804af660bacb421b",
+    "label": "Dispute opened",
+    "kind": "open-dispute",
+    "actor": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "blockNumber": "11141431",
+    "recordedAt": "2026-12-02T10:25:24.064Z"
+  },
+  {
+    "txHash": "0x4856ef35959885b80fbf0e0fe85d1f109183040de6a1f585c3e0847e8ae72d4c",
+    "label": "Dispute resolved — renegotiation authorised",
+    "kind": "resolve-dispute",
+    "actor": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "blockNumber": "11141438",
+    "recordedAt": "2026-12-02T10:25:33.191Z"
+  }
+]
