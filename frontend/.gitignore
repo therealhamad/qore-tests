@@ -2,5 +2,6 @@ node_modules/
 .next/
 out/
 .shots/
+artifacts/
 *.tsbuildinfo
 .env*.local

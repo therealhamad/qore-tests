@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FileSignature, ArrowRight } from "lucide-react";
+import { FileSignature, ArrowRight, Plus } from "lucide-react";
 
 /**
  * Agreements index. The registry exposes agreements by numeric key; the
@@ -14,6 +14,16 @@ export default function AgreementsPage() {
       <h1 className="mt-0.5 text-[24px] font-semibold tracking-tight text-ink">
         Agreements
       </h1>
+
+      <div className="mt-4">
+        <Link
+          href="/agreements/new"
+          className="btn-hard inline-flex items-center gap-2 bg-ink px-4 py-2 text-[13px] font-medium text-white"
+        >
+          <Plus className="h-4 w-4" strokeWidth={2} />
+          New agreement
+        </Link>
+      </div>
 
       <div className="mt-6 max-w-2xl border border-line bg-surface">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">

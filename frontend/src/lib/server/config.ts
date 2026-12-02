@@ -2,7 +2,7 @@
  * Server-side chain configuration.
  *
  * Defaults come from the existing POC deployment record
- * (qore-tests/artifacts/deployment.json). Everything is overridable by env so
+ * (backend/artifacts/deployment.json). Everything is overridable by env so
  * a redeployment does not require a code change.
  */
 import { readFile } from "node:fs/promises";
@@ -23,7 +23,7 @@ export interface ChainConfig {
   runRecordFile: string;
 }
 
-const POC_DIR = path.resolve(process.cwd(), "..", "qore-tests");
+const POC_DIR = path.resolve(process.cwd(), "..", "backend");
 
 async function readDeployment(): Promise<{
   contracts: Record<string, { address: string }>;

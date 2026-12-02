@@ -29,11 +29,21 @@ export function AgreementHeader({ agreement }: { agreement: AgreementView }) {
                   </span>
                 </>
               )}
+              {agreement.category && (
+                <span className="border border-line bg-canvas px-1.5 py-px text-[10px] font-medium uppercase tracking-wider text-ink-secondary">
+                  {agreement.category}
+                </span>
+              )}
               <CopyButton value={agreement.agreementId} label="Copy agreement ID" />
             </div>
             <h1 className="mt-2 text-[26px] font-semibold leading-tight tracking-tight text-ink lg:text-[32px]">
               {agreement.title}
             </h1>
+            {agreement.description && (
+              <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-ink-secondary">
+                {agreement.description}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col items-end gap-2.5">

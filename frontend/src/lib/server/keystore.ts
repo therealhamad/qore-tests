@@ -18,6 +18,7 @@ export interface DemoParticipant {
   role: string;
   evmAddress: string;
   qorAddress: string;
+  publicKey: string;
   privateKey: string;
   pqcPublicKey: string;
   pqcSecretKey: string;

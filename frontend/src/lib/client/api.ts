@@ -22,6 +22,8 @@ export async function fetchNetwork(): Promise<NetworkState> {
   return res.json();
 }
 
+export type { IdentityOption };
+
 export async function fetchIdentities(): Promise<IdentityOption[]> {
   const res = await fetch("/api/identities", { cache: "no-store" });
   if (!res.ok) throw new Error(`identities failed (${res.status})`);
@@ -44,12 +46,65 @@ export async function fetchAgreement(
   return body.agreement;
 }
 
+export interface CreateAgreementPayload {
+  actor: string;
+  title: string;
+  reference: string;
+  category: string;
+  description: string;
+  participants: { address: string; role: string; displayName?: string }[];
+  terms: {
+    product: string;
+    quantity: number;
+    unitPrice: string;
+    currency: string;
+    deliveryDeadline: string;
+    conditions: string;
+  };
+}
+
+export async function createAgreement(
+  payload: CreateAgreementPayload,
+): Promise<ActionResult> {
+  const res = await fetch("/api/agreements", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  return (await res.json()) as ActionResult;
+}
+
+export async function fetchWindow(address: string): Promise<WindowStatus> {
+  const res = await fetch(`/api/windows?address=${encodeURIComponent(address)}`, {
+    cache: "no-store",
+  });
+  const body = (await res.json()) as WindowStatus & { error?: string };
+  if (!res.ok) throw new Error(body.error ?? "window query failed");
+  return body;
+}
+
+export async function openWindow(actor: string): Promise<{
+  ok: boolean;
+  openTxHash?: string;
+  window?: WindowStatus;
+  error?: string;
+}> {
+  const res = await fetch("/api/windows", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ actor }),
+  });
+  return res.json();
+}
+
 export async function postAction(
   key: string,
   req: {
     kind: string;
     actor: string;
     reason?: string;
+    category?: string;
+    evidenceNote?: string;
     resumeActive?: boolean;
     newQuantity?: number;
     newUnitPriceMicros?: string;
@@ -62,4 +117,16 @@ export async function postAction(
   });
   const body = (await res.json()) as ActionResult & { error?: string };
   return body;
+}
+
+export interface WindowStatus {
+  address?: string;
+  found: boolean;
+  live: boolean;
+  expiryHeight: string;
+  maxTxs: string;
+  maxValueUqor: string;
+  allowedTargets: string[];
+  nativeOnly?: boolean;
+  error?: string;
 }

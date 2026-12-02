@@ -48,13 +48,13 @@ export function WalletIdentity() {
           <div
             role="menu"
             aria-label="Connect as participant"
-            className="absolute right-0 z-50 mt-2 w-72 border-2 border-line-strong bg-surface shadow-hard"
+            className="absolute right-0 z-50 mt-2 w-80 border-2 border-line-strong bg-surface shadow-hard"
           >
             <div className="border-b border-line px-3.5 py-2.5">
               <p className="text-[12px] font-semibold text-ink">Act as participant</p>
               <p className="mt-0.5 text-[10.5px] leading-snug text-ink-secondary">
-                POC demo identities — testnet keys held server-side by the
-                coordination service.
+                Demo identities backed by server-held testnet keys (browser
+                wallets cannot produce the required ML-DSA-87 signatures).
               </p>
             </div>
             {identities.length === 0 ? (
@@ -63,29 +63,44 @@ export function WalletIdentity() {
               </p>
             ) : (
               <ul className="py-1">
-                {identities.map((identity) => (
-                  <li key={identity.address}>
-                    <button
-                      role="menuitem"
-                      type="button"
-                      onClick={() => {
-                        connect(identity.address);
-                        setOpen(false);
-                      }}
-                      className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-canvas"
-                    >
-                      <UserCircle2 className="h-4.5 w-4.5 shrink-0 text-ink-secondary" strokeWidth={1.8} />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[12.5px] font-medium text-ink">
-                          {titleCase(identity.role)}
+                {identities.map((identity) => {
+                  const pqcOk = identity.pqc?.registered && identity.pqc?.possessionProven;
+                  return (
+                    <li key={identity.address}>
+                      <button
+                        role="menuitem"
+                        type="button"
+                        onClick={() => {
+                          connect(identity.address);
+                          setOpen(false);
+                        }}
+                        className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-canvas"
+                      >
+                        <UserCircle2 className="h-4.5 w-4.5 shrink-0 text-ink-secondary" strokeWidth={1.8} />
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center gap-1.5">
+                            <span className="text-[12.5px] font-medium text-ink">
+                              {identity.displayName ?? titleCase(identity.role)}
+                            </span>
+                            <span
+                              className={[
+                                "border px-1 py-px text-[9px] font-semibold uppercase tracking-wider",
+                                pqcOk
+                                  ? "border-accent-deep bg-accent/50 text-ink"
+                                  : "border-warning/40 bg-warning-surface text-warning",
+                              ].join(" ")}
+                            >
+                              {pqcOk ? "PQC ready" : "PQC check"}
+                            </span>
+                          </span>
+                          <span className="block font-mono text-[11px] text-ink-secondary">
+                            {shortAddress(identity.address)}
+                          </span>
                         </span>
-                        <span className="block font-mono text-[11px] text-ink-secondary">
-                          {shortAddress(identity.address)}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </div>

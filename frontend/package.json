@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "../backend/node_modules/.bin/tsx --test tests/*.test.ts",
+    "test:live": "../backend/node_modules/.bin/tsx scripts/live-lifecycle.ts"
   },
   "dependencies": {
     "@qorechain/pqc": "^0.2.3",

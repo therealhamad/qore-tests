@@ -12,6 +12,8 @@ export interface ConfirmationDialogProps {
   call?: { contract?: string; function: string; args: string[] };
   /** The exact bytes that will be ML-DSA-signed, when applicable. */
   signedMessage?: { label: string; preview: string };
+  /** Optional review content (e.g. the exact terms being approved). */
+  children?: React.ReactNode;
   confirmLabel?: string;
   busy?: boolean;
   error?: string | null;
@@ -29,6 +31,7 @@ export function ConfirmationDialog({
   description,
   call,
   signedMessage,
+  children,
   confirmLabel = "Confirm and sign",
   busy,
   error,
@@ -78,6 +81,7 @@ export function ConfirmationDialog({
         <div className="space-y-4 px-5 py-4">
           <p className="text-[13.5px] leading-relaxed text-ink-secondary">{description}</p>
 
+          {children}
           {call && (
             <div className="border border-line bg-canvas px-3.5 py-3">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">

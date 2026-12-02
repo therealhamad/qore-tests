@@ -9,10 +9,11 @@
  * hashes of the executed scenario. Every event is labeled with its source so
  * the UI never presents an indexed record as a fresh on-chain read.
  */
-import { readFile as readFileOf } from "node:fs/promises";
 import { createPublicClient, http, decodeEventLog, type Address } from "viem";
+import { readFile as readFileOf } from "node:fs/promises";
 import { chainConfig } from "./config";
 import { REGISTRY_EVENTS_ABI } from "./registry";
+import { loadTxRefs } from "./store";
 import type { LifecycleEvent, DataProvenance } from "../types";
 
 interface RunStep {
@@ -377,7 +378,8 @@ function addressForRole(
   return idx >= 0 ? (participants[idx] ?? null) : null;
 }
 
-/** Events for an agreement: node logs when retrievable, run record otherwise. */
+/** Events for an agreement: node logs when retrievable, stored refs or the
+ *  run record otherwise. Every event carries its provenance. */
 export async function lifecycleEvents(
   agreementKey: bigint,
   participants: Address[],
@@ -386,8 +388,55 @@ export async function lifecycleEvents(
     const fromLogs = await fetchEventsFromLogs(agreementKey, participants);
     if (fromLogs.found) return { events: fromLogs.events, source: "on-chain-log" };
   } catch {
-    // fall through to the run record
+    // fall through to stored references
+  }
+  const fromRefs = await eventsFromTxRefs(agreementKey, participants);
+  if (fromRefs.length > 0) {
+    return { events: fromRefs, source: "application-record" };
   }
   const fromRun = await eventsFromRunRecord(agreementKey, participants);
   return { events: fromRun, source: "indexed-run-record" };
+}
+
+const KIND_EVENT: Record<string, LifecycleEvent["type"]> = {
+  create: "created",
+  approve: "approval",
+  "open-dispute": "dispute-opened",
+  "resolve-dispute": "dispute-resolved",
+  amend: "amended",
+  "confirm-completion": "completion-confirmed",
+};
+
+const KIND_LABEL: Record<string, string> = {
+  create: "Agreement created",
+  approve: "Version approved",
+  "open-dispute": "Dispute opened",
+  "resolve-dispute": "Dispute resolved",
+  amend: "Agreement amended",
+  "confirm-completion": "Completion confirmed",
+};
+
+/**
+ * Synthesize lifecycle events from the transaction references this application
+ * recorded when executing each action. These are real tx hashes of real
+ * on-chain transactions, recorded at execution time — clearly distinguished
+ * from fresh on-chain log reads.
+ */
+async function eventsFromTxRefs(
+  agreementKey: bigint,
+  participants: Address[],
+): Promise<LifecycleEvent[]> {
+  const refs = await loadTxRefs(agreementKey.toString());
+  return refs.map((ref, i) => ({
+    id: `ref-${i}-${ref.txHash.slice(0, 10)}`,
+    type: KIND_EVENT[ref.kind] ?? "created",
+    label: ref.label || KIND_LABEL[ref.kind] || ref.kind,
+    actor: ref.actor,
+    actorRole: roleOf(ref.actor, participants),
+    timestamp: ref.recordedAt,
+    version: null,
+    txHash: ref.txHash,
+    detail: null,
+    provenance: "application-record" as const,
+  }));
 }

@@ -1,81 +1,139 @@
 /**
- * Application-side terms records.
+ * Terms records: application-side commercial terms keyed by agreement.
  *
- * The CoordinationRegistry stores ONLY SHAKE-256 commitments on-chain — never
- * terms. Commercial terms therefore live in an application record, keyed by
- * commitment hash. Every record is verified against the on-chain
- * `versionCommitment` before it is displayed; a record that does not verify is
- * shown as "unverified" or not at all.
+ * The CoordinationRegistry stores ONLY SHAKE-256 commitments — never terms.
+ * Terms therefore live in the application store (data/terms-<key>.json) and
+ * are re-verified against the on-chain `versionCommitment` on every read
+ * before they are displayed. A record that does not verify is never shown
+ * as fact.
  *
- * The records below correspond to the executed POC scenario (QC-POC-001) in
- * qore-tests/scripts/run-agreement-demo.ts — the same canonical terms whose
- * commitments are stored on-chain for agreement key 1.
+ * The seed below describes the executed POC scenario (QC-POC-001, agreement
+ * key 1) — the canonical terms whose commitments are stored on-chain. Its
+ * canonical fields are byte-identical to the ones used at creation time in
+ * backend/scripts/run-agreement-demo.ts.
  */
-import type { AgreementTerms } from "./terms";
+import type { StoredTerms } from "./store";
+import { loadTerms, saveTerms } from "./store";
+import { agreementCommitmentHex, type AgreementTerms } from "./terms";
 
-export interface TermsRecord extends AgreementTerms {
-  /** Stable human title for the agreement (application-side). */
-  title: string;
-  /** External business reference (application-side). */
-  reference: string;
-  /** Display names per participant address (application-side). */
-  displayNames: Record<string, string>;
+const ADDRESSES = {
+  buyer: "0xf69bA366e2fF32497662b987983D31239DC07203",
+  supplier: "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
+  logistics: "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+} as const;
+
+const DISPLAY_NAMES: Record<string, string> = {
+  [ADDRESSES.buyer]: "Meridian Fabrication Ltd.",
+  [ADDRESSES.supplier]: "Halden Precision Works",
+  [ADDRESSES.logistics]: "Corrida Freight Partners",
+};
+
+function seedRecord(version: number, quantity: number): StoredTerms {
+  return {
+    agreementId: "QC-POC-001",
+    version,
+    buyer: ADDRESSES.buyer,
+    supplier: ADDRESSES.supplier,
+    logistics: ADDRESSES.logistics,
+    product: "Component A",
+    quantity,
+    unitPrice: "50000000",
+    currency: "USDC",
+    deliveryDeadline: "2026-12-15",
+    conditions: "Buyer must confirm receipt.",
+    roleLabels: ["Buyer", "Supplier", "Logistics provider"],
+    meta: {
+      title: "Component A supply agreement",
+      reference: "QC-POC-001",
+      category: "Procurement",
+      description:
+        "Supply of Component A units under the POC end-to-end scenario, including the delivery shortfall dispute and renegotiated amendment.",
+      displayNames: DISPLAY_NAMES,
+      createdBy: ADDRESSES.buyer,
+      createdAt: "2026-11-24T07:13:41.000Z",
+    },
+  };
 }
 
-export const DEMO_TERMS_RECORDS: TermsRecord[] = [
-  {
-    agreementId: "QC-POC-001",
-    version: 1,
-    buyer: "0xf69bA366e2fF32497662b987983D31239DC07203",
-    supplier: "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
-    logistics: "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
-    product: "Component A",
-    quantity: 100,
-    unitPrice: "50000000",
-    currency: "USDC",
-    deliveryDeadline: "2026-12-15",
-    conditions: "Buyer must confirm receipt.",
-    title: "Component A supply agreement",
-    reference: "QC-POC-001",
-    displayNames: {
-      "0xf69bA366e2fF32497662b987983D31239DC07203": "Meridian Fabrication Ltd.",
-      "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D": "Halden Precision Works",
-      "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D": "Corrida Freight Partners",
-    },
-  },
-  {
-    agreementId: "QC-POC-001",
-    version: 2,
-    buyer: "0xf69bA366e2fF32497662b987983D31239DC07203",
-    supplier: "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
-    logistics: "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
-    product: "Component A",
-    quantity: 92,
-    unitPrice: "50000000",
-    currency: "USDC",
-    deliveryDeadline: "2026-12-15",
-    conditions: "Buyer must confirm receipt.",
-    title: "Component A supply agreement",
-    reference: "QC-POC-001",
-    displayNames: {
-      "0xf69bA366e2fF32497662b987983D31239DC07203": "Meridian Fabrication Ltd.",
-      "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D": "Halden Precision Works",
-      "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D": "Corrida Freight Partners",
-    },
-  },
-];
+const SEED_AGREEMENT_1: StoredTerms[] = [seedRecord(1, 100), seedRecord(2, 92)];
 
-export function findTermsByCommitment(
+/** Load terms for an agreement, seeding the known POC scenario on first use. */
+export async function termsForAgreement(key: string): Promise<StoredTerms[]> {
+  let records = await loadTerms(key);
+  if (records.length === 0 && key === "1") {
+    records = SEED_AGREEMENT_1;
+    await saveTerms(key, records);
+  }
+  return records;
+}
+
+export interface TermsLookup {
+  agreementKey: string;
+  record: StoredTerms;
+}
+
+/** Find a stored terms record by its commitment, across known agreements. */
+export async function findTermsByCommitment(
   commitment: string,
-): TermsRecord | null {
-  return (
-    DEMO_TERMS_RECORDS.find(
-      (t) => commitment.toLowerCase() === commitmentOf(t),
-    ) ?? null
+): Promise<TermsLookup | null> {
+  // Known agreement keys: seed + every agreement with stored records.
+  const keys = new Set<string>(["1"]);
+  const index = await loadTermsIndex();
+  for (const k of index) keys.add(k);
+  for (const key of keys) {
+    for (const record of await termsForAgreement(key)) {
+      if (agreementCommitmentHex(record).toLowerCase() === commitment.toLowerCase()) {
+        return { agreementKey: key, record };
+      }
+    }
+  }
+  return null;
+}
+
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+const DATA_DIR = path.resolve(process.cwd(), "data");
+
+/** Cheap index of agreement keys that have stored terms. */
+async function loadTermsIndex(): Promise<string[]> {
+  try {
+    const files = await readFile(path.join(DATA_DIR, "index.json"), "utf8");
+    return JSON.parse(files) as string[];
+  } catch {
+    return [];
+  }
+}
+
+export async function registerTermsIndex(agreementKey: string): Promise<void> {
+  const keys = new Set(await loadTermsIndex());
+  keys.add(agreementKey);
+  await saveTermsIndex([...keys]);
+}
+
+async function saveTermsIndex(keys: string[]): Promise<void> {
+  const { mkdir, writeFile } = await import("node:fs/promises");
+  await mkdir(DATA_DIR, { recursive: true });
+  await writeFile(
+    path.join(DATA_DIR, "index.json"),
+    JSON.stringify([...keys].sort(), null, 2) + "\n",
+    "utf8",
   );
 }
 
-import { agreementCommitmentHex } from "./terms";
-function commitmentOf(t: AgreementTerms): string {
-  return agreementCommitmentHex(t);
+/** The canonical terms subset of a stored record (for canonicalize()). */
+export function canonicalTermsOf(record: StoredTerms): AgreementTerms {
+  return {
+    agreementId: record.agreementId,
+    version: record.version,
+    buyer: record.buyer,
+    supplier: record.supplier,
+    logistics: record.logistics,
+    product: record.product,
+    quantity: record.quantity,
+    unitPrice: record.unitPrice,
+    currency: record.currency,
+    deliveryDeadline: record.deliveryDeadline,
+    conditions: record.conditions,
+  };
 }

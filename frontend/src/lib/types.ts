@@ -17,6 +17,8 @@ export type DataProvenance =
   | "on-chain-log"
   /** From the recorded run artifact (real tx hashes of the executed scenario). */
   | "indexed-run-record"
+  /** Recorded by this application when the action was executed. */
+  | "application-record"
   /** Application-side terms record, verified against the on-chain commitment. */
   | "verified-off-chain"
   /** Application-side record that could NOT be verified against the chain. */
@@ -35,6 +37,8 @@ export type ParticipantRole = string;
 export interface ParticipantView {
   address: string;
   role: ParticipantRole;
+  /** Provenance of the role label (roles are application-side labels). */
+  roleProvenance: DataProvenance;
   /** Application-side display name (off-chain record), if known. */
   displayName: string | null;
   /** Has this participant approved the given version? */
@@ -76,9 +80,13 @@ export interface AgreementVersionView {
   isCurrent: boolean;
   /** Application-side display names, when terms are verified. */
   displayNames?: Record<string, string>;
+  /** Application-side role labels for the three canonical slots. */
+  roleLabels?: [string, string, string];
   /** Application-side agreement title / reference, when terms are verified. */
   appTitle?: string;
   appReference?: string;
+  appCategory?: string;
+  appDescription?: string;
 }
 
 export interface AgreementTermsView {
@@ -131,12 +139,26 @@ export interface AgreementView {
   /** External business reference (application-side, e.g. "QC-POC-001"). */
   reference: string | null;
   title: string;
+  category: string | null;
+  description: string | null;
   state: AgreementStateName;
   rawState: number;
   currentVersion: number;
   createdAt: string | null;
   disputeReason: string | null;
   disputeNonce: number;
+  /** Dispute context: on-chain reason + application-side metadata. */
+  dispute: {
+    nonce: number;
+    reason: string | null;
+    /** True when the reason tag is currently stored on-chain. */
+    reasonOnChain: boolean;
+    category: string | null;
+    evidenceNote: string | null;
+    initiator: string | null;
+    openedTxHash: string | null;
+    hasStoredRecord: boolean;
+  } | null;
   participants: ParticipantView[];
   versions: AgreementVersionView[];
   events: LifecycleEvent[];
@@ -163,6 +185,8 @@ export interface IdentityOption {
   displayName: string | null;
   /** Whether the server holds the demo signing key for this identity. */
   canSign: boolean;
+  /** Live PQC registration status (PqcVerifier.keyStatus). */
+  pqc: { registered: boolean; possessionProven: boolean } | null;
 }
 
 /** A single step of the transaction action lifecycle, for the UI flow. */
@@ -176,6 +200,8 @@ export type ActionPhase =
 export interface ActionResult {
   ok: boolean;
   txHash?: string;
+  /** For create: the new agreement's key, read back from the receipt. */
+  agreementKey?: string;
   error?: string;
   /** Post-transaction state read-back. */
   stateAfter?: {
@@ -183,5 +209,8 @@ export interface ActionResult {
     version: number;
     approvalCount: number;
     completionConfirmations: number;
+    /** The acting participant's own post-transaction status. */
+    actorApproved: boolean;
+    actorConfirmed: boolean;
   };
 }

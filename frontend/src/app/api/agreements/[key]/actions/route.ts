@@ -10,7 +10,6 @@ const ALLOWED: ActionRequest["kind"][] = [
   "amend",
   "confirm-completion",
 ];
-
 /**
  * Executes an agreement action. The full lifecycle (review → sign → pending →
  * confirmed → readback, or error) is driven by the client around this call;
