@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -218,11 +219,12 @@ function CreateWizard() {
               />
             </Field>
             <Field label="Category">
-              <select value={category} onChange={(e) => setCategory(e.target.value)} className="input">
-                {CATEGORIES.map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </select>
+              <Select
+                label="Agreement category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                options={CATEGORIES.map((c) => ({ value: c, label: c }))}
+              />
             </Field>
             <Field label="Description / purpose">
               <textarea

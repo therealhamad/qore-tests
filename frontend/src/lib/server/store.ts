@@ -97,6 +97,26 @@ export async function upsertTerms(
 }
 
 // ---------------------------------------------------------------------------
+// Event-source hints — cached negative results for the log scan.
+//
+// The Diana node prunes old block history. Once we determine that an
+// agreement's events are NOT retrievable as on-chain logs, we remember that
+// (data/events-source-<key>.json) so subsequent loads skip the expensive scan
+// and go straight to the indexed records. Current state is always read live
+// regardless; only the historical log scan is skipped.
+// ---------------------------------------------------------------------------
+
+export type EventSourceHint = "on-chain-log" | "application-record" | "indexed-run-record";
+
+export async function loadEventSourceHint(agreementKey: string): Promise<EventSourceHint | null> {
+  return (await readJson<EventSourceHint>(`events-source-${agreementKey}.json`)) ?? null;
+}
+
+export async function saveEventSourceHint(agreementKey: string, hint: EventSourceHint): Promise<void> {
+  await writeJson(`events-source-${agreementKey}.json`, hint);
+}
+
+// ---------------------------------------------------------------------------
 // Dispute records — keyed by agreement key; one entry per dispute nonce.
 // ---------------------------------------------------------------------------
 

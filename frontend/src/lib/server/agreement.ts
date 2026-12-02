@@ -18,6 +18,7 @@ import {
 } from "./registry";
 import { lifecycleEvents } from "./events";
 import { disputeAlreadyResolved } from "./actions";
+import { cached } from "./cache";
 import { findTermsByCommitment, canonicalTermsOf } from "./terms-records";
 import { loadParticipants } from "./keystore";
 import { agreementCommitmentHex } from "./terms";
@@ -42,29 +43,36 @@ export async function getAgreementView(
 
   const participants = raw.participants;
 
-  // --- versions -------------------------------------------------------------
+  // --- versions (all versions read in parallel) ------------------------------
   const versions: AgreementVersionView[] = [];
-  for (let v = 1; v <= raw.currentVersion; v++) {
-    const commitment = await versionCommitment(key, v);
-    const lookup = await findTermsByCommitment(commitment);
-    const record = lookup?.record ?? null;
-    const verified =
-      record != null &&
-      agreementCommitmentHex(canonicalTermsOf(record)) === commitment;
+  const versionResults = await Promise.all(
+    Array.from({ length: raw.currentVersion }, (_, i) => i + 1).map(async (v) => {
+      const commitment = await versionCommitment(key, v);
+      const lookup = await findTermsByCommitment(commitment);
+      const record = lookup?.record ?? null;
+      const verified =
+        record != null &&
+        agreementCommitmentHex(canonicalTermsOf(record)) === commitment;
 
-    const approvals = await Promise.all(
-      participants.map(async (p) => ({
-        participant: p,
-        approved: await hasApproved(key, p, v),
-      })),
-    );
-    const confirmations = await Promise.all(
-      participants.map(async (p) => ({
-        participant: p,
-        confirmed: await hasConfirmed(key, p, v),
-      })),
-    );
-    const confirmationCount = await completionConfirmations(key, v);
+      const [approvals, confirmations, confirmationCount] = await Promise.all([
+        Promise.all(participants.map((p) => hasApproved(key, p, v))),
+        Promise.all(participants.map((p) => hasConfirmed(key, p, v))),
+        completionConfirmations(key, v),
+      ]);
+
+      return {
+        v,
+        commitment,
+        record,
+        verified,
+        approvals: approvals.map((approved, i) => ({ participant: participants[i], approved })),
+        confirmations: confirmations.map((confirmed, i) => ({ participant: participants[i], confirmed })),
+        confirmationCount,
+      };
+    }),
+  );
+  for (const result of versionResults) {
+    const { v, commitment, record, verified, approvals, confirmations, confirmationCount } = result;
 
     versions.push({
       version: v,
@@ -164,6 +172,7 @@ export async function getAgreementView(
         txHash: e.txHash,
         provenance: e.provenance,
         blockNumber: null,
+        actor: e.actor,
       });
     }
   }
@@ -175,6 +184,7 @@ export async function getAgreementView(
         txHash: ref.txHash,
         provenance: "application-record",
         blockNumber: ref.blockNumber,
+        actor: ref.actor,
       });
     }
   }
@@ -261,49 +271,75 @@ export async function participantRole(
 export async function getAgreementSummaries(
   viewerAddress: string | null,
 ): Promise<import("../types").AgreementSummary[]> {
+  return cached(
+    `summaries:${viewerAddress ?? "none"}`,
+    15_000,
+    () => buildAgreementSummaries(viewerAddress),
+  );
+}
+
+async function buildAgreementSummaries(
+  viewerAddress: string | null,
+): Promise<import("../types").AgreementSummary[]> {
   const cfg = await chainConfig();
   const total = await nextAgreementId();
   const keys: bigint[] = [];
   for (let k = 1n; k < BigInt(total); k++) keys.push(k);
 
   type Summary = import("../types").AgreementSummary;
+  // One concurrent wave per dependency level: readAgreement first, then every
+  // independent read for all agreements together (the RPC batches them).
+  const raws = await Promise.all(keys.map((key) => readAgreement(key).catch(() => null)));
+
   const summaries = await Promise.all(
-    keys.map(async (key): Promise<Summary | null> => {
-      const raw = await readAgreement(key).catch(() => null);
+    raws.map(async (raw, idx): Promise<Summary | null> => {
       if (!raw) return null;
+      const key = keys[idx];
       const keyStr = key.toString();
 
-      const commitment = await versionCommitment(key, raw.currentVersion);
+      const isParticipant =
+        viewerAddress != null &&
+        raw.participants.some((p) => p.toLowerCase() === viewerAddress.toLowerCase());
+
+      const [commitment, viewerApproved, viewerConfirmed, eventsResult, disputeNonceRead, disputeResolvedRead] =
+        await Promise.all([
+          versionCommitment(key, raw.currentVersion),
+          isParticipant && viewerAddress
+            ? hasApproved(key, viewerAddress as Address, raw.currentVersion)
+            : Promise.resolve(false),
+          isParticipant && viewerAddress
+            ? hasConfirmed(key, viewerAddress as Address, raw.currentVersion)
+            : Promise.resolve(false),
+          lifecycleEvents(key, raw.participants, { maxChunks: 1 }),
+          raw.stateName === "Disputed" ? disputeNonce(key) : Promise.resolve(0),
+          raw.stateName === "Disputed"
+            ? disputeAlreadyResolved(key, { maxChunks: 1 })
+            : Promise.resolve(false),
+        ]);
+
       const lookup = await findTermsByCommitment(commitment);
       const verified =
         lookup != null &&
         agreementCommitmentHex(canonicalTermsOf(lookup.record)) === commitment;
       const record = verified ? lookup!.record : null;
 
-      const isParticipant =
-        viewerAddress != null &&
-        raw.participants.some((p) => p.toLowerCase() === viewerAddress.toLowerCase());
       const viewer = viewerAddress
         ? {
             isParticipant,
-            approved: isParticipant
-              ? await hasApproved(key, viewerAddress as Address, raw.currentVersion)
-              : false,
-            confirmed: isParticipant
-              ? await hasConfirmed(key, viewerAddress as Address, raw.currentVersion)
-              : false,
+            approved: isParticipant ? viewerApproved : false,
+            confirmed: isParticipant ? viewerConfirmed : false,
           }
         : null;
 
-      const { events, source } = await lifecycleEvents(key, raw.participants, { maxChunks: 1 });
+      const { events, source } = eventsResult;
       const lastWithTime = [...events].reverse().find((e) => e.timestamp);
 
       const dispute =
         raw.stateName === "Disputed"
           ? {
-              nonce: await disputeNonce(key),
+              nonce: Number(disputeNonceRead),
               reason: raw.disputeReason || null,
-              resolved: await disputeAlreadyResolved(key),
+              resolved: disputeResolvedRead,
             }
           : null;
 

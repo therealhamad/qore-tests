@@ -16,7 +16,7 @@ import { AppHeader } from "@/components/shell/AppHeader";
 import { PageHeader } from "@/components/workspace/PageHeader";
 import { MetricCard } from "@/components/workspace/MetricCard";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { LoadingState, ErrorState, EmptyState } from "@/components/ui/States";
+import { ErrorState, EmptyState, MetricSkeleton, ListSkeleton } from "@/components/ui/States";
 import { useAgreements } from "@/lib/client/use-agreements";
 import { useIdentity } from "@/lib/client/identity";
 import { useNetwork } from "@/lib/client/use-network";
@@ -70,12 +70,12 @@ export function OverviewScreen() {
         aside={
           <div className="text-right">
             <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">
-              Connected as
+              Connected as{" "}
+              <span className="ml-1 font-sans text-[13px] font-semibold normal-case tracking-normal text-ink">
+                {connected ? titleCase(connected.role) : "No participant"}
+              </span>
             </p>
-            <p className="text-[13px] font-medium text-ink">
-              {connected ? titleCase(connected.role) : "No participant"}
-            </p>
-            <p className="font-mono text-[11px] text-ink-secondary">
+            <p className="mt-0.5 font-mono text-[11px] text-ink-secondary">
               {network ? `${network.chainName} · ${network.chainId}` : "…"}
             </p>
           </div>
@@ -84,7 +84,13 @@ export function OverviewScreen() {
 
       <main className="px-5 py-6 lg:px-8">
         {loading && agreements.length === 0 ? (
-          <LoadingState label="Reading the workspace from QoreChain Diana…" />
+          <div aria-busy="true">
+            <MetricSkeleton />
+            <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
+              <div className="xl:col-span-2"><ListSkeleton rows={5} /></div>
+              <ListSkeleton rows={6} />
+            </div>
+          </div>
         ) : error && agreements.length === 0 ? (
           <ErrorState title="Workspace unavailable" message={error} onRetry={() => void refresh()} />
         ) : (
@@ -161,10 +167,16 @@ export function OverviewScreen() {
                               )}
                             </span>
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-[13.5px] font-semibold text-ink">{a.actionLabel}</p>
+                              <p className="truncate text-[13.5px] font-semibold text-ink">
+                                {a.title}
+                                {a.progress ? (
+                                  <span className="ml-2 font-mono text-[11px] font-medium text-ink-secondary">
+                                    {a.progress.done}/{a.progress.total} approvals
+                                  </span>
+                                ) : null}
+                              </p>
                               <p className="truncate text-[12px] text-ink-secondary">
-                                {a.title} · <span className="font-mono">{a.reference}</span>
-                                {a.progress ? ` · ${a.progress.done}/${a.progress.total} approvals` : ""}
+                                {a.actionLabel} · <span className="font-mono">{a.reference}</span>
                               </p>
                             </div>
                             <StatusBadge state={a.state} size="sm" />
@@ -276,8 +288,10 @@ export function OverviewScreen() {
                                 ? ` · ${new Date(e.timestamp).toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })}`
                                 : ""}
                             </p>
-                            <p className="text-[10.5px] italic text-ink-faint">
-                              {provenanceLabel(e.provenance)}
+                            <p className="mt-0.5">
+                              <span className="border border-line bg-canvas px-1 py-px text-[9px] font-medium uppercase tracking-wider text-ink-faint">
+                                {provenanceLabel(e.provenance)}
+                              </span>
                             </p>
                           </div>
                         </li>

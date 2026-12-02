@@ -37,7 +37,7 @@ export function CommitmentDisplay({
               {verified ? "verified vs chain" : "unverified"}
             </span>
           )}
-          <CopyButton value={commitment} label="Copy commitment" className="h-5 w-5" />
+          <CopyButton value={commitment} label="Copy commitment" />
         </div>
       </div>
       <p className="mt-1.5 max-h-16 overflow-y-auto break-all font-mono text-[10.5px] leading-relaxed text-ink-secondary">

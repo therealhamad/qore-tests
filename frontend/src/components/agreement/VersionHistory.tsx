@@ -86,7 +86,7 @@ export function VersionHistory({
                     address: p.address,
                     role: p.role,
                   }))}
-                />
+               />
               </div>
             </div>
 
@@ -123,7 +123,7 @@ function VersionDetail({
           <code className="font-mono text-[10.5px] text-ink-secondary">
             {shortHash(version.commitment, 10)}
           </code>
-          <CopyButton value={version.commitment} label="Copy commitment hash" className="h-5 w-5" />
+          <CopyButton value={version.commitment} label="Copy commitment hash" />
         </div>
       </div>
 

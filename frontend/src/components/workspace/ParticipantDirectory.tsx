@@ -50,7 +50,7 @@ export function ParticipantDirectoryCard({
               <code className="font-mono text-[11.5px] text-ink-secondary">
                 {shortAddress(participant.address)}
               </code>
-              <CopyButton value={participant.address} label="Copy wallet address" className="h-5 w-5" />
+              <CopyButton value={participant.address} label="Copy wallet address" />
             </div>
           </div>
         </div>
@@ -106,7 +106,7 @@ export function ParticipantDirectoryCard({
           className={["h-4 w-4 transition-transform", open ? "rotate-180" : ""].join(" ")}
           strokeWidth={2}
           aria-hidden
-        />
+       />
       </button>
 
       {open && (
@@ -141,7 +141,7 @@ export function ParticipantDirectoryCard({
                       value={`sha256:${participant.pqcKeyFingerprint}`}
                       label="Copy public key fingerprint"
                       className="h-5 w-5"
-                    />
+                   />
                   )}
                 </dd>
               </div>

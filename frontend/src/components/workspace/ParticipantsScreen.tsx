@@ -5,7 +5,7 @@ import { Users } from "lucide-react";
 import { AppHeader } from "@/components/shell/AppHeader";
 import { PageHeader } from "@/components/workspace/PageHeader";
 import { ParticipantDirectoryCard } from "@/components/workspace/ParticipantDirectory";
-import { LoadingState, ErrorState, EmptyState } from "@/components/ui/States";
+import { ErrorState, EmptyState, ListSkeleton } from "@/components/ui/States";
 import { useIdentity } from "@/lib/client/identity";
 import { useNetwork } from "@/lib/client/use-network";
 import { fetchParticipantsDirectory } from "@/lib/client/api";
@@ -58,7 +58,7 @@ export function ParticipantsScreen() {
 
       <main className="px-5 py-6 lg:px-8">
         {loading && participants.length === 0 ? (
-          <LoadingState label="Reading participant identities and verifier status…" />
+          <ListSkeleton rows={3} />
         ) : error && participants.length === 0 ? (
           <ErrorState title="Directory unavailable" message={error} onRetry={() => void load()} />
         ) : participants.length === 0 ? (

@@ -6,7 +6,7 @@ import { UserCircle2, Inbox } from "lucide-react";
 import { AppHeader } from "@/components/shell/AppHeader";
 import { PageHeader } from "@/components/workspace/PageHeader";
 import { InboxActionCard, CompletedActionRow, InboxTabs } from "@/components/workspace/Inbox";
-import { LoadingState, ErrorState, EmptyState } from "@/components/ui/States";
+import { ErrorState, EmptyState, ListSkeleton } from "@/components/ui/States";
 import { useAgreements } from "@/lib/client/use-agreements";
 import { useIdentity } from "@/lib/client/identity";
 import {
@@ -75,7 +75,7 @@ export function InboxScreen() {
 
       <main className="px-5 py-6 lg:px-8">
         {loading && agreements.length === 0 ? (
-          <LoadingState label="Checking your pending actions…" />
+          <ListSkeleton rows={4} />
         ) : error && agreements.length === 0 ? (
           <ErrorState title="Inbox unavailable" message={error} onRetry={() => void refresh()} />
         ) : !connected || !address ? (

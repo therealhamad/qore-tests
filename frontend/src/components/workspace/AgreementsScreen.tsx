@@ -10,7 +10,7 @@ import {
   AgreementFilters,
   SearchInput,
 } from "@/components/workspace/AgreementTable";
-import { LoadingState, ErrorState } from "@/components/ui/States";
+import { ErrorState, ListSkeleton } from "@/components/ui/States";
 import { useAgreements } from "@/lib/client/use-agreements";
 import { useIdentity } from "@/lib/client/identity";
 import { usePreferences } from "@/lib/client/preferences";
@@ -69,7 +69,7 @@ export function AgreementsScreen() {
 
       <main className="px-5 py-6 lg:px-8">
         {loading && agreements.length === 0 ? (
-          <LoadingState label="Reading the agreement registry…" />
+          <ListSkeleton rows={6} aria-label="Loading agreements" />
         ) : error && agreements.length === 0 ? (
           <ErrorState title="Registry unavailable" message={error} onRetry={() => void refresh()} />
         ) : (

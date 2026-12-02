@@ -67,8 +67,23 @@ export interface RawAgreement {
   approvalCount: number;
 }
 
+let sharedClient: ReturnType<typeof createPublicClient> | null = null;
+let sharedClientRpc = "";
+
 export function publicClient() {
-  return createPublicClient({ transport: http(configCache.rpcUrl) });
+  // One shared client per RPC URL: viem's batch transport coalesces concurrent
+  // requests through a single transport instance, so reads fired across the
+  // workspace travel as batched JSON-RPC requests (the Diana RPC serialises
+  // per-request at ~1.2s, so batching is the main latency lever).
+  if (sharedClient == null || sharedClientRpc !== configCache.rpcUrl) {
+    sharedClient = createPublicClient({
+      transport: http(configCache.rpcUrl, {
+        batch: { wait: 24, batchSize: 60 },
+      }),
+    });
+    sharedClientRpc = configCache.rpcUrl;
+  }
+  return sharedClient;
 }
 
 // Small module-level cache so all reads in one request share config.

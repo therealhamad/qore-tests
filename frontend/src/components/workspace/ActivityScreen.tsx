@@ -5,7 +5,8 @@ import Link from "next/link";
 import { RefreshCw, Search, ChevronDown } from "lucide-react";
 import { AppHeader } from "@/components/shell/AppHeader";
 import { PageHeader } from "@/components/workspace/PageHeader";
-import { LoadingState, ErrorState, EmptyState } from "@/components/ui/States";
+import { ErrorState, EmptyState, ListSkeleton } from "@/components/ui/States";
+import { Select } from "@/components/ui/Select";
 import { CopyButton } from "@/components/shell/Breadcrumbs";
 import { useAgreements } from "@/lib/client/use-agreements";
 import { useIdentity } from "@/lib/client/identity";
@@ -72,11 +73,11 @@ export function ActivityScreen() {
             </p>
           </div>
         }
-      />
+     />
 
       <main className="px-5 py-6 lg:px-8">
         {loading && all.length === 0 ? (
-          <LoadingState label="Collecting activity from contract reads and indexed records…" />
+          <ListSkeleton rows={8} />
         ) : error && all.length === 0 ? (
           <ErrorState title="Activity unavailable" message={error} onRetry={() => void refresh()} />
         ) : (
@@ -89,13 +90,13 @@ export function ActivityScreen() {
                   className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint"
                   strokeWidth={1.8}
                   aria-hidden
-                />
+               />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search reference, title, actor, tx…"
                   className="w-[240px] border border-line bg-surface py-2 pl-8 pr-3 text-[12.5px] text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none"
-                />
+               />
               </label>
               {ACTIVITY_CATEGORIES.map((c) => (
                 <button
@@ -113,19 +114,16 @@ export function ActivityScreen() {
                   {c.label}
                 </button>
               ))}
-              <select
-                aria-label="Filter by participant"
+              <Select
+                label="Filter by participant"
                 value={participant}
                 onChange={(e) => setParticipant(e.target.value)}
-                className="border border-line bg-surface px-2.5 py-2 text-[12.5px] text-ink focus:border-ink focus:outline-none"
-              >
-                <option value="">All participants</option>
-                {participantOptions.map(([addr, label]) => (
-                  <option key={addr} value={addr}>
-                    {label}
-                  </option>
-                ))}
-              </select>
+                options={[
+                  { value: "", label: "All participants" },
+                  ...participantOptions.map(([addr, label]) => ({ value: addr, label })),
+                ]}
+                className="w-44"
+              />
               <button
                 type="button"
                 onClick={() => void refresh()}
@@ -141,12 +139,12 @@ export function ActivityScreen() {
               <EmptyState
                 title="No activity recorded"
                 message="Lifecycle events will appear here as agreements are created and progressed. The registry currently has no recorded events this application can access."
-              />
+             />
             ) : filtered.length === 0 ? (
               <EmptyState
                 title="No matching activity"
                 message="No events match the current filters. Clear the search or switch categories."
-              />
+             />
             ) : (
               <ul className="divide-y divide-line border border-line bg-surface">
                 {filtered.map((e) => (
@@ -223,7 +221,7 @@ function ActivityRow({
             className={["h-4 w-4 text-ink-faint transition-transform", open ? "rotate-180" : ""].join(" ")}
             strokeWidth={2}
             aria-hidden
-          />
+         />
         </div>
       </button>
 
@@ -242,7 +240,7 @@ function ActivityRow({
                   : "system / not attributed"
               }
               mono
-            />
+           />
             <Detail label="Timestamp" value={event.timestamp ?? "not available for this record"} mono />
             <Detail label="Provenance" value={provenanceTier(event.provenance)} />
             <Detail label="Network" value={network ? `${network.chainName} · EVM ${network.chainId}` : "—"} mono />
@@ -255,7 +253,7 @@ function ActivityRow({
                 Transaction
               </span>
               <code className="min-w-0 flex-1 break-all font-mono text-[11px] text-ink">{event.txHash}</code>
-              <CopyButton value={event.txHash} label="Copy transaction hash" className="h-5 w-5" />
+              <CopyButton value={event.txHash} label="Copy transaction hash" />
             </div>
           )}
           {!event.txHash && (

@@ -12,6 +12,7 @@ import {
   Globe,
   Layers,
 } from "lucide-react";
+import Link from "next/link";
 import { AppHeader } from "@/components/shell/AppHeader";
 import { PageHeader } from "@/components/workspace/PageHeader";
 import { SecurityCheckRow, CheckPill, InfoDisclosure, stateLabel } from "@/components/workspace/Security";
@@ -113,7 +114,7 @@ export function NetworkSecurityScreen() {
             Re-run checks
           </button>
         }
-      />
+     />
 
       <main className="px-5 py-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 xl:grid-cols-3">
@@ -132,7 +133,7 @@ export function NetworkSecurityScreen() {
                   label="Latest observed block"
                   value={network?.latestBlock ? Number(network.latestBlock).toLocaleString("en-US") : "—"}
                   mono
-                />
+               />
                 <Row label="EVM RPC endpoint" value={network?.endpoints?.evmRpc ?? "—"} mono />
                 <Row label="Consensus RPC endpoint" value={network?.endpoints?.rpc ?? "—"} mono />
                 <Row label="REST (LCD) endpoint" value={network?.endpoints?.rest ?? "—"} mono />
@@ -140,7 +141,7 @@ export function NetworkSecurityScreen() {
                   label="Last successful check"
                   value={network?.checkedAt ? new Date(network.checkedAt).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) : "—"}
                   mono
-                />
+               />
               </dl>
               {error && (
                 <p className="border-t border-danger/40 bg-danger-surface px-4 py-2.5 text-[12px] text-danger">
@@ -171,7 +172,7 @@ export function NetworkSecurityScreen() {
                   role="Holds agreements, versions and commitments; verifies every participant signature on-chain."
                   functions={["createAgreement", "approve", "openDispute", "resolveDispute", "amendAgreement", "confirmCompletion"]}
                   explorer={network?.explorerUrl ?? null}
-                />
+               />
                 <ContractRow
                   name="PqcVerifier"
                   address={network?.verifierAddress ?? "—"}
@@ -179,7 +180,7 @@ export function NetworkSecurityScreen() {
                   role="Bridges the registry to the chain's PQC precompiles; enforces registered, possession-proven keys."
                   functions={["verifyFor", "verifyWithKey", "keyStatus"]}
                   explorer={network?.explorerUrl ?? null}
-                />
+               />
               </div>
               <div className="border-t border-line px-4 py-2.5 text-[11.5px] leading-relaxed text-ink-faint">
                 The POC deployment also includes a WindowTarget test contract; it is not part
@@ -215,7 +216,7 @@ export function NetworkSecurityScreen() {
                         ? "Check breakdown"
                         : "Not checked"
                   }
-                />
+               />
               }
             >
               <div className="space-y-3 px-4 py-3.5">
@@ -253,7 +254,7 @@ export function NetworkSecurityScreen() {
                               ? "Referenced by verifier"
                               : "Not referenced"
                         }
-                      />
+                     />
                     </div>
                     <div className="flex items-center justify-between gap-3">
                       <span className="font-mono text-ink">pqcKeyStatus · 0x0A02</span>
@@ -272,7 +273,7 @@ export function NetworkSecurityScreen() {
                               ? "Referenced by verifier"
                               : "Not referenced"
                         }
-                      />
+                     />
                     </div>
                   </div>
                   <p className="mt-2 text-[11px] leading-relaxed text-ink-faint">
@@ -282,9 +283,10 @@ export function NetworkSecurityScreen() {
                   </p>
                 </div>
 
-                {/* Participant breakdown */}
-                <div className="overflow-hidden border border-line">
-                  <table className="w-full text-[12px]">
+                {/* Participant breakdown — horizontally scrollable on narrow
+                    screens so the technical table never overflows the page. */}
+                <div className="overflow-x-auto border border-line">
+                  <table className="w-full min-w-[560px] text-[12px]">
                     <thead>
                       <tr className="border-b border-line bg-canvas text-left">
                         <th className="whitespace-nowrap px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Participant</th>
@@ -375,6 +377,16 @@ export function NetworkSecurityScreen() {
                     </p>
                   </InfoDisclosure>
                 </div>
+
+                <p className="mt-3 text-[12px]">
+                  <Link
+                    href="/participants"
+                    className="text-info underline-offset-2 hover:underline"
+                  >
+                    Full participant directory — per-agreement roles, approval and
+                    completion status →
+                  </Link>
+                </p>
               </div>
             </Section>
 
@@ -399,7 +411,7 @@ export function NetworkSecurityScreen() {
                       <code className="min-w-0 flex-1 break-all font-mono text-[10.5px] leading-relaxed text-ink">
                         {verifiedExample.commitment}
                       </code>
-                      <CopyButton value={verifiedExample.commitment} label="Copy commitment" className="h-5 w-5" />
+                      <CopyButton value={verifiedExample.commitment} label="Copy commitment" />
                     </div>
                     <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-ink-secondary">
                       <Check className="h-3 w-3 text-accent-deep" strokeWidth={3} aria-hidden />
@@ -497,7 +509,7 @@ export function NetworkSecurityScreen() {
                           : `${Number(windowState_.status.maxValueUqor).toLocaleString("en-US")} uqor cap`
                       }
                       mono
-                    />
+                   />
                     <Row label="Remaining blocks" value={windowState_.status.remainingBlocks ?? "—"} mono />
                     <Row label="Expires at block" value={windowState_.status.expiryHeight} mono />
                     <Row
@@ -508,7 +520,7 @@ export function NetworkSecurityScreen() {
                           : "unrestricted"
                       }
                       mono
-                    />
+                   />
                   </dl>
                 ) : (
                   <p className="text-[12.5px] text-ink-secondary">Reading window status…</p>
@@ -612,11 +624,11 @@ function ContractRow({
         <CheckPill
           state={deployed == null ? "unknown" : deployed ? "pass" : "fail"}
           label={deployed == null ? "Not checked" : deployed ? "Bytecode present" : "Not deployed"}
-        />
+       />
       </div>
       <div className="mt-1.5 flex items-center gap-1.5">
         <code className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-ink-secondary">{address}</code>
-        <CopyButton value={address} label={`Copy ${name} address`} className="h-5 w-5" />
+        <CopyButton value={address} label={`Copy ${name} address`} />
         {explorer && (
           <a
             href={`${explorer}/address/${address}`}

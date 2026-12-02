@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { RefreshCw, ArrowLeft } from "lucide-react";
 import { AppHeader } from "@/components/shell/AppHeader";
-import { LoadingState, ErrorState } from "@/components/ui/States";
+import { DetailSkeleton, ErrorState } from "@/components/ui/States";
 import { AgreementHeader } from "@/components/agreement/AgreementHeader";
 import { CommercialSummary } from "@/components/agreement/CommercialSummary";
 import { ParticipantGrid } from "@/components/agreement/ParticipantCard";
@@ -58,8 +58,8 @@ export function AgreementDetailsScreen({ agreementKey }: { agreementKey: string 
   if (loading && !agreement) {
     return (
       <>
-        <AppHeader crumbs={[{ label: "Agreements", href: "/agreements" }, { label: "…" }]} />
-        <LoadingState label="Reading agreement from QoreChain Diana…" />
+        <AppHeader crumbs={[{ label: "Agreements", href: "/agreements" }, { label: "Loading agreement…" }]} />
+        <DetailSkeleton />
       </>
     );
   }
@@ -67,7 +67,7 @@ export function AgreementDetailsScreen({ agreementKey }: { agreementKey: string 
   if (error && !agreement) {
     return (
       <>
-        <AppHeader crumbs={[{ label: "Agreements", href: "/agreements" }, { label: "…" }]} />
+        <AppHeader crumbs={[{ label: "Agreements", href: "/agreements" }, { label: "Unavailable" }]} />
         <ErrorState
           title="Agreement unavailable"
           message={error}
@@ -171,7 +171,8 @@ export function AgreementDetailsScreen({ agreementKey }: { agreementKey: string 
               </section>
             </div>
 
-            {/* Right rail */}
+            {/* Right rail — the actions panel stays visible while the long
+                timeline scrolls; evidence stays in normal flow. */}
             <div className="space-y-6">
               <div className="xl:sticky xl:top-[73px]">
                 <SectionHeading kicker="Operate" title="Actions" />

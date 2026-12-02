@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Select } from "@/components/ui/Select";
 import {
   Settings as SettingsIcon,
   SlidersHorizontal,
@@ -74,32 +75,36 @@ export function SettingsScreen() {
                   label="Default landing page"
                   hint="Where the sidebar brand links to."
                 >
-                  <select
+                  <Select
+                    label="Default landing page"
                     value={prefs.defaultLanding}
                     onChange={(e) => update({ defaultLanding: e.target.value as WorkspacePreferences["defaultLanding"] })}
                     disabled={!ready}
-                    className="w-full border border-line bg-canvas px-2.5 py-2 text-[12.5px] text-ink focus:border-ink focus:outline-none sm:w-64"
-                  >
-                    <option value="overview">Overview</option>
-                    <option value="agreements">Agreements</option>
-                    <option value="approvals">Approvals &amp; Inbox</option>
-                  </select>
+                    options={[
+                      { value: "overview", label: "Overview" },
+                      { value: "agreements", label: "Agreements" },
+                      { value: "approvals", label: "Approvals & Inbox" },
+                    ]}
+                    className="sm:w-64"
+                  />
                 </PreferenceRow>
                 <PreferenceRow
                   label="Default agreement sorting"
                   hint="Initial sort of the agreements table."
                 >
-                  <select
+                  <Select
+                    label="Default agreement sorting"
                     value={prefs.defaultSort}
                     onChange={(e) => update({ defaultSort: e.target.value as WorkspacePreferences["defaultSort"] })}
                     disabled={!ready}
-                    className="w-full border border-line bg-canvas px-2.5 py-2 text-[12.5px] text-ink focus:border-ink focus:outline-none sm:w-64"
-                  >
-                    <option value="updated">Recently updated</option>
-                    <option value="created">Recently created</option>
-                    <option value="title">Title A–Z</option>
-                    <option value="status">Status</option>
-                  </select>
+                    options={[
+                      { value: "updated", label: "Recently updated" },
+                      { value: "created", label: "Recently created" },
+                      { value: "title", label: "Title A–Z" },
+                      { value: "status", label: "Status" },
+                    ]}
+                    className="sm:w-64"
+                  />
                 </PreferenceRow>
                 <PreferenceRow
                   label="Automatic refresh"
@@ -115,15 +120,17 @@ export function SettingsScreen() {
                   label="Table density"
                   hint="Row spacing of the agreements table."
                 >
-                  <select
+                  <Select
+                    label="Table density"
                     value={prefs.density}
                     onChange={(e) => update({ density: e.target.value as WorkspacePreferences["density"] })}
                     disabled={!ready}
-                    className="w-full border border-line bg-canvas px-2.5 py-2 text-[12.5px] text-ink focus:border-ink focus:outline-none sm:w-64"
-                  >
-                    <option value="comfortable">Comfortable</option>
-                    <option value="compact">Compact</option>
-                  </select>
+                    options={[
+                      { value: "comfortable", label: "Comfortable" },
+                      { value: "compact", label: "Compact" },
+                    ]}
+                    className="sm:w-64"
+                  />
                 </PreferenceRow>
               </div>
               <p className="border-t border-line px-4 py-2.5 text-[11px] leading-relaxed text-ink-faint">

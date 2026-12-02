@@ -9,11 +9,12 @@
  * hashes of the executed scenario. Every event is labeled with its source so
  * the UI never presents an indexed record as a fresh on-chain read.
  */
-import { createPublicClient, http, decodeEventLog, type Address } from "viem";
+import { decodeEventLog, type Address } from "viem";
 import { readFile as readFileOf } from "node:fs/promises";
 import { chainConfig } from "./config";
+import { publicClient } from "./registry";
 import { REGISTRY_EVENTS_ABI } from "./registry";
-import { loadTxRefs } from "./store";
+import { loadTxRefs, loadEventSourceHint, saveEventSourceHint } from "./store";
 import type { LifecycleEvent, DataProvenance } from "../types";
 
 interface RunStep {
@@ -51,7 +52,7 @@ export async function fetchEventsFromLogs(
   maxChunks = 4,
 ): Promise<{ events: LifecycleEvent[]; found: boolean }> {
   const cfg = await chainConfig();
-  const pc = createPublicClient({ transport: http(cfg.evmRpcUrl) });
+  const pc = publicClient();
   const latest = await pc.getBlockNumber();
   const keyTopic = `0x${agreementKey.toString(16).padStart(64, "0")}`;
   const events: LifecycleEvent[] = [];
@@ -379,24 +380,46 @@ function addressForRole(
 }
 
 /** Events for an agreement: node logs when retrievable, stored refs or the
- *  run record otherwise. Every event carries its provenance. */
+ *  run record otherwise. Every event carries its provenance.
+ *  A cached negative hint skips the log scan for pruned agreements. */
 export async function lifecycleEvents(
   agreementKey: bigint,
   participants: Address[],
   opts: { maxChunks?: number } = {},
 ): Promise<{ events: LifecycleEvent[]; source: DataProvenance }> {
+  const keyStr = agreementKey.toString();
+  const hint = await loadEventSourceHint(keyStr);
+  if (hint && hint !== "on-chain-log") {
+    // Known-pruned (or never-logged) agreement: go straight to indexed records
+    // and trust the previous scan's conclusion even when it found nothing.
+    const fromRefs = hint === "application-record" ? await eventsFromTxRefs(agreementKey, participants) : [];
+    if (fromRefs.length > 0) return { events: fromRefs, source: "application-record" };
+    const fromRun = await eventsFromRunRecord(agreementKey, participants);
+    return { events: fromRun, source: hint };
+  }
   try {
     const fromLogs = await fetchEventsFromLogs(agreementKey, participants, opts.maxChunks ?? 4);
-    if (fromLogs.found) return { events: fromLogs.events, source: "on-chain-log" };
+    if (fromLogs.found) {
+      await saveEventSourceHint(keyStr, "on-chain-log");
+      return { events: fromLogs.events, source: "on-chain-log" };
+    }
   } catch {
     // fall through to stored references
   }
   const fromRefs = await eventsFromTxRefs(agreementKey, participants);
   if (fromRefs.length > 0) {
+    await saveEventSourceHint(keyStr, "application-record");
     return { events: fromRefs, source: "application-record" };
   }
   const fromRun = await eventsFromRunRecord(agreementKey, participants);
-  return { events: fromRun, source: "indexed-run-record" };
+  if (fromRun.length > 0) {
+    await saveEventSourceHint(keyStr, "indexed-run-record");
+    return { events: fromRun, source: "indexed-run-record" };
+  }
+  // Scan completed: nothing retrievable from logs or records. Remember so
+  // later loads skip the multi-chunk scan.
+  await saveEventSourceHint(keyStr, "indexed-run-record");
+  return { events: [], source: "indexed-run-record" };
 }
 
 const KIND_EVENT: Record<string, LifecycleEvent["type"]> = {

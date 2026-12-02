@@ -2,7 +2,7 @@
 
 import { Link2 } from "lucide-react";
 import { CopyButton } from "@/components/shell/Breadcrumbs";
-import { shortHash } from "@/lib/format";
+import { shortAddress, shortHash } from "@/lib/format";
 import type { AgreementView } from "@/lib/types";
 
 const PROVENANCE_STYLE: Record<string, string> = {
@@ -43,7 +43,7 @@ export function OnChainEvidence({ agreement }: { agreement: AgreementView }) {
               <dt className="text-[12px] text-ink-secondary">{row.label}</dt>
               <dd className="flex items-center gap-1.5">
                 <code className="font-mono text-[11.5px] text-ink">{shortHash(row.value, 8)}</code>
-                <CopyButton value={row.value} label={`Copy ${row.label} address`} className="h-5 w-5" />
+                <CopyButton value={row.value} label={`Copy ${row.label} address`} />
               </dd>
             </div>
           ))}
@@ -54,7 +54,7 @@ export function OnChainEvidence({ agreement }: { agreement: AgreementView }) {
                 {shortHash(current?.commitment ?? "", 8)}
               </code>
               {current && (
-                <CopyButton value={current.commitment} label="Copy current commitment" className="h-5 w-5" />
+                <CopyButton value={current.commitment} label="Copy current commitment" />
               )}
             </dd>
           </div>
@@ -78,7 +78,19 @@ export function OnChainEvidence({ agreement }: { agreement: AgreementView }) {
         ) : (
           <ul className="divide-y divide-line border border-line bg-surface">
             {agreement.transactions.map((tx, i) => (
-              <li key={`${tx.txHash}-${i}`} className="flex items-center gap-3 px-3.5 py-2.5">
+              <li key={`${tx.txHash}-${i}`} className="px-3.5 py-2.5">
+                <p className="truncate text-[12px] text-ink" title={tx.label}>
+                  {tx.label}
+                </p>
+                <div className="mt-1 flex items-center gap-2">
+                  {tx.actor && (
+                    <span
+                      className="shrink-0 font-mono text-[10.5px] text-ink-faint"
+                      title={tx.actor}
+                    >
+                      {shortAddress(tx.actor, 4)}
+                    </span>
+                  )}
                 <span
                   className={[
                     "shrink-0 border px-1.5 py-px text-[9px] font-semibold uppercase tracking-wider",
@@ -86,9 +98,6 @@ export function OnChainEvidence({ agreement }: { agreement: AgreementView }) {
                   ].join(" ")}
                 >
                   {tx.provenance === "on-chain-log" ? "chain" : "record"}
-                </span>
-                <span className="min-w-0 flex-1 truncate text-[12px] text-ink-secondary" title={tx.label}>
-                  {tx.label}
                 </span>
                 {explorer ? (
                   <a
@@ -104,7 +113,8 @@ export function OnChainEvidence({ agreement }: { agreement: AgreementView }) {
                     {shortHash(tx.txHash, 8)}
                   </code>
                 )}
-                <CopyButton value={tx.txHash} label="Copy transaction hash" className="h-5 w-5" />
+                <CopyButton value={tx.txHash} label="Copy transaction hash" />
+                </div>
               </li>
             ))}
           </ul>

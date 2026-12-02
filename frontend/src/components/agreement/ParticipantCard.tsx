@@ -42,8 +42,8 @@ export function ParticipantCard({
       </div>
 
       <div className="flex items-center gap-1.5 px-4 py-2.5">
-        <code className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-ink-secondary">
-          {participant.address}
+        <code className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-ink-secondary" title={participant.address}>
+          {shortAddress(participant.address)}
         </code>
         <CopyButton value={participant.address} label={`Copy ${participant.role} address`} />
       </div>

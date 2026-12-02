@@ -174,7 +174,7 @@ export function ContextualActionPanel({
                 aria-hidden
               />
               <span className="text-ink">{p.displayName ?? titleCase(p.role)}</span>
-              <span className="text-ink-faint">confirmed completion</span>
+              <span className="text-ink-secondary">confirmed completion</span>
             </li>
           ))}
         </ul>

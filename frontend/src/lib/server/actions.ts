@@ -33,6 +33,7 @@ import { mldsa87 } from "@qorechain/pqc";
 import { chainConfig } from "./config";
 import { participantByAddress } from "./keystore";
 import {
+  publicClient,
   REGISTRY_ABI,
   REGISTRY_EVENTS_ABI,
   approvalMessage,
@@ -45,6 +46,7 @@ import {
   hasConfirmed,
 } from "./registry";
 import { agreementCommitmentHex, type AgreementTerms } from "./terms";
+import { invalidate } from "./cache";
 import {
   upsertTerms,
   upsertDispute,
@@ -396,6 +398,8 @@ export async function performAction(req: ActionRequest): Promise<ActionResult> {
           return { ok: false, txHash: hash, error: "Transaction reverted on-chain." };
         }
         await recordTx(key.toString(), hash, `Version ${version} approved`, "approve", actor, receipt.blockNumber);
+        invalidate("summaries");
+        invalidate("participants");
         return { ok: true, txHash: hash, stateAfter: await readBack(key, actor) };
       }
       case "open-dispute": {
@@ -429,6 +433,8 @@ export async function performAction(req: ActionRequest): Promise<ActionResult> {
           openedAt: new Date().toISOString(),
         });
         await recordTx(key.toString(), hash, "Dispute opened", "open-dispute", actor, receipt.blockNumber);
+        invalidate("summaries");
+        invalidate("participants");
         return { ok: true, txHash: hash, stateAfter: nonceAfter };
       }
       case "resolve-dispute": {
@@ -470,6 +476,8 @@ export async function performAction(req: ActionRequest): Promise<ActionResult> {
           actor,
           receipt.blockNumber,
         );
+        invalidate("summaries");
+        invalidate("participants");
         return { ok: true, txHash: hash, stateAfter: await readBack(key, actor) };
       }
       case "amend": {
@@ -534,6 +542,8 @@ export async function performAction(req: ActionRequest): Promise<ActionResult> {
         }
         await registerTermsIndex(key.toString());
         await recordTx(key.toString(), hash, `Amended to version ${newVersion}`, "amend", actor, receipt.blockNumber);
+        invalidate("summaries");
+        invalidate("participants");
         return { ok: true, txHash: hash, stateAfter: await readBack(key, actor) };
       }
       case "confirm-completion": {
@@ -556,6 +566,8 @@ export async function performAction(req: ActionRequest): Promise<ActionResult> {
           return { ok: false, txHash: hash, error: "Transaction reverted on-chain." };
         }
         await recordTx(key.toString(), hash, "Completion confirmed", "confirm-completion", actor, receipt.blockNumber);
+        invalidate("summaries");
+        invalidate("participants");
         return { ok: true, txHash: hash, stateAfter: await readBack(key, actor) };
       }
       default:
@@ -582,13 +594,17 @@ const DISPUTE_RESOLVED_EVENT = parseAbi([
  * recent agreements (they are retained); older agreements fall back to the
  * application-recorded transaction references.
  */
-export async function disputeAlreadyResolved(key: bigint): Promise<boolean> {
+export async function disputeAlreadyResolved(
+  key: bigint,
+  opts: { maxChunks?: number } = {},
+): Promise<boolean> {
   const cfg = await chainConfig();
   const nonce = await currentDisputeNonce(key);
-  const pc = createPublicClient({ transport: http(cfg.evmRpcUrl) });
+  // Shared client: concurrent callers batch through one transport.
+  const pc = publicClient();
   try {
     const latest = await pc.getBlockNumber();
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < (opts.maxChunks ?? 4); i++) {
       const to = latest - BigInt(i) * 9000n;
       const from = to - 9000n;
       const logs = await pc.getLogs({
@@ -687,6 +703,8 @@ async function createAgreement(input: CreateAgreementInput): Promise<ActionResul
     await upsertTerms(key.toString(), stored);
     await registerTermsIndex(key.toString());
     await recordTx(key.toString(), hash, "Agreement created", "create", actor, receipt.blockNumber);
+    invalidate("summaries");
+    invalidate("participants");
 
     return {
       ok: true,

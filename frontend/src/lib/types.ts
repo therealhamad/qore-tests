@@ -130,6 +130,9 @@ export interface TransactionRef {
   provenance: DataProvenance;
   /** Block number when known. */
   blockNumber: string | null;
+  /** Address of the participant whose action produced the transaction, when
+   *  known from the event or the execution record. */
+  actor: string | null;
 }
 
 export interface ParticipantAgreementRole {

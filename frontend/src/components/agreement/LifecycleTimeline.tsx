@@ -54,6 +54,11 @@ const PROVENANCE_LABEL: Record<string, string> = {
  * The agreement's lifecycle as a chronological spine. Every event shows its
  * actor, version, transaction reference and — importantly — where the record
  * comes from (fresh on-chain log vs indexed run record).
+ *
+ * Consecutive same-type events for the same version (the three individual
+ * approvals of a version, the three completion confirmations) are grouped
+ * into one node with per-participant sub-rows, so the spine reads as phases
+ * rather than a wall of near-identical rows.
  */
 export function LifecycleTimeline({ agreement }: { agreement: AgreementView }) {
   const events = agreement.events;
@@ -65,6 +70,27 @@ export function LifecycleTimeline({ agreement }: { agreement: AgreementView }) {
     );
   }
 
+  type Group = { event: LifecycleEvent; extra: LifecycleEvent[] };
+  const GROUPABLE = new Set(["approval", "completion-confirmed"]);
+  const groups: Group[] = [];
+  for (const e of events) {
+    const prev = groups[groups.length - 1];
+    if (
+      GROUPABLE.has(e.type) &&
+      prev &&
+      GROUPABLE.has(prev.event.type) &&
+      prev.event.type === e.type &&
+      prev.event.version === e.version &&
+      prev.event.label === e.label
+    ) {
+      prev.extra.push(e);
+    } else {
+      groups.push({ event: e, extra: [] });
+    }
+  }
+
+  const lastGroupIndex = groups.length - 1;
+
   return (
     <ol className="relative" aria-label="Agreement lifecycle">
       {/* connecting spine */}
@@ -72,10 +98,14 @@ export function LifecycleTimeline({ agreement }: { agreement: AgreementView }) {
         className="absolute bottom-5 left-[15px] top-3 w-px bg-line"
         aria-hidden
       />
-      {events.map((event, i) => {
+      {groups.map((group, gi) => {
+        const event = group.event;
         const Icon = ICONS[event.type] ?? CircleCheck;
-        const last = i === events.length - 1;
+        const last = gi === lastGroupIndex;
         const roleLabel = event.actorRole ? titleCase(event.actorRole) : null;
+        const isCurrentVersion =
+          event.version != null && event.version === agreement.currentVersion;
+        const grouped = group.extra.length > 0;
         return (
           <li key={event.id} className="relative flex gap-4 pb-6 last:pb-0">
             <span
@@ -92,9 +122,21 @@ export function LifecycleTimeline({ agreement }: { agreement: AgreementView }) {
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                 <p className="text-[13.5px] font-semibold tracking-tight text-ink">
                   {event.label}
+                  {grouped && (
+                    <span className="ml-2 font-mono text-[11px] font-medium text-ink-secondary">
+                      {group.extra.length + 1} of {agreement.participants.length}
+                    </span>
+                  )}
                 </p>
                 {event.version != null && (
-                  <span className="border border-line bg-canvas px-1.5 py-px font-mono text-[10px] text-ink-secondary">
+                  <span
+                    className={[
+                      "px-1.5 py-px font-mono text-[10px]",
+                      isCurrentVersion
+                        ? "border border-line-strong bg-accent font-medium text-ink"
+                        : "border border-line bg-canvas text-ink-secondary",
+                    ].join(" ")}
+                  >
                     v{event.version}
                   </span>
                 )}
@@ -105,46 +147,86 @@ export function LifecycleTimeline({ agreement }: { agreement: AgreementView }) {
                 )}
               </div>
 
-              <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-ink-secondary">
-                {event.actor ? (
-                  <>
-                    <span className="font-medium text-ink">{roleLabel ?? "Participant"}</span>
-                    <span className="font-mono text-[11px] text-ink-faint">
-                      {shortAddress(event.actor, 4)}
-                    </span>
-                  </>
-                ) : (
-                  <span>System</span>
-                )}
-                {event.timestamp && (
-                  <>
+              {grouped ? (
+                <ul className="mt-1.5 space-y-1">
+                  {[event, ...group.extra].map((e) => {
+                    const r = e.actorRole ? titleCase(e.actorRole) : null;
+                    return (
+                      <li
+                        key={e.id}
+                        className="flex flex-wrap items-center gap-x-2 gap-y-0.5 border-l-2 border-line pl-2.5 text-[12px] text-ink-secondary"
+                      >
+                        {e.actor ? (
+                          <>
+                            <span className="font-medium text-ink">{r ?? "Participant"}</span>
+                            <span className="font-mono text-[11px] text-ink-faint">
+                              {shortAddress(e.actor, 4)}
+                            </span>
+                          </>
+                        ) : (
+                          <span>System</span>
+                        )}
+                        {e.timestamp && (
+                          <span>
+                            {new Date(e.timestamp).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })}
+                          </span>
+                        )}
+                        <span className="text-[11px] italic text-ink-faint">
+                          {PROVENANCE_LABEL[e.provenance] ?? e.provenance}
+                        </span>
+                        {e.txHash && (
+                          <code className="font-mono text-[10.5px] text-ink-faint" title={e.txHash}>
+                            {shortHash(e.txHash, 8)}
+                          </code>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-ink-secondary">
+                    {event.actor ? (
+                      <>
+                        <span className="font-medium text-ink">{roleLabel ?? "Participant"}</span>
+                        <span className="font-mono text-[11px] text-ink-faint">
+                          {shortAddress(event.actor, 4)}
+                        </span>
+                      </>
+                    ) : (
+                      <span>System</span>
+                    )}
+                    {event.timestamp && (
+                      <>
+                        <span className="text-ink-faint">·</span>
+                        <span>{new Date(event.timestamp).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })}</span>
+                      </>
+                    )}
                     <span className="text-ink-faint">·</span>
-                    <span>{new Date(event.timestamp).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })}</span>
-                  </>
-                )}
-                <span className="text-ink-faint">·</span>
-                <span className="text-[11px] italic text-ink-faint">
-                  {PROVENANCE_LABEL[event.provenance] ?? event.provenance}
-                </span>
-              </p>
+                    <span className="text-[11px] italic text-ink-faint">
+                      {PROVENANCE_LABEL[event.provenance] ?? event.provenance}
+                    </span>
+                  </p>
 
-              {event.detail && (
-                <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary">
-                  {event.detail}
-                </p>
-              )}
+                  {event.detail && (
+                    <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary">
+                      {event.detail}
+                    </p>
+                  )}
 
-              {event.txHash && (
-                <div className="mt-1.5 flex items-center gap-1.5">
-                  <code className="font-mono text-[10.5px] text-ink-faint">
-                    {shortHash(event.txHash, 8)}
-                  </code>
-                  <CopyButton
-                    value={event.txHash}
-                    label="Copy transaction hash"
-                    className="h-5 w-5"
-                  />
-                </div>
+                  {event.txHash && (
+                    <div className="mt-1.5 flex items-center gap-1.5">
+                      <code className="font-mono text-[10.5px] text-ink-faint">
+                        {shortHash(event.txHash, 8)}
+                      </code>
+                      <CopyButton
+                        value={event.txHash}
+                        label="Copy transaction hash"
+                        className="h-5 w-5"
+                      />
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </li>

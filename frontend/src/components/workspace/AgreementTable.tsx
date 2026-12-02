@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CircleDashed, CircleCheck, Search, ChevronDown } from "lucide-react";
+import { ArrowRight, CircleDashed, CircleCheck, Search } from "lucide-react";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { Select } from "@/components/ui/Select";
 import { formatMicros, shortAddress } from "@/lib/format";
 import type { AgreementSummary } from "@/lib/types";
 import {
@@ -68,50 +69,30 @@ export function AgreementFilters({
   ];
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <select
-        aria-label="Filter by status"
+      <Select
+        label="Filter by status"
         value={filters.status}
         onChange={(e) => onChange({ ...filters, status: e.target.value as StatusFilter })}
-        className="border border-line bg-surface px-2.5 py-2 text-[12.5px] text-ink focus:border-ink focus:outline-none"
-      >
-        {statusOptions.map((o) => (
-          <option key={o.key} value={o.key}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-      <select
-        aria-label="Filter by participant"
+        options={statusOptions.map((o) => ({ value: o.key, label: o.label }))}
+        className="w-40"
+      />
+      <Select
+        label="Filter by participant"
         value={filters.participant ?? ""}
         onChange={(e) => onChange({ ...filters, participant: e.target.value || null })}
-        className="border border-line bg-surface px-2.5 py-2 text-[12.5px] text-ink focus:border-ink focus:outline-none"
-      >
-        <option value="">All participants</option>
-        {participants.map((p) => (
-          <option key={p.address} value={p.address}>
-            {p.label}
-          </option>
-        ))}
-      </select>
-      <div className="relative">
-        <select
-          aria-label="Sort agreements"
-          value={filters.sort}
-          onChange={(e) => onChange({ ...filters, sort: e.target.value as SortKey })}
-          className="appearance-none border border-line bg-surface pl-2.5 pr-7 py-2 text-[12.5px] text-ink focus:border-ink focus:outline-none"
-        >
-          {sortOptions.map((o) => (
-            <option key={o.key} value={o.key}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-        <ChevronDown
-          className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint"
-          strokeWidth={2}
-          aria-hidden
-        />
-      </div>
+        options={[
+          { value: "", label: "All participants" },
+          ...participants.map((p) => ({ value: p.address, label: p.label })),
+        ]}
+        className="w-44"
+      />
+      <Select
+        label="Sort agreements"
+        value={filters.sort}
+        onChange={(e) => onChange({ ...filters, sort: e.target.value as SortKey })}
+        options={sortOptions.map((o) => ({ value: o.key, label: o.label }))}
+        className="w-44"
+      />
       {(filters.query || filters.status !== "all" || filters.participant) && (
         <button
           type="button"
@@ -160,13 +141,13 @@ export function AgreementTable({
   return (
     <>
       {/* Desktop table */}
-      <div className="hidden overflow-hidden border border-line bg-surface md:block">
+      <div className="hidden overflow-x-auto border border-line bg-surface lg:block">
         <table className="w-full text-[12.5px]">
           <thead>
             <tr className="border-b border-line bg-canvas text-left">
               <th className="whitespace-nowrap px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Agreement</th>
               <th className="whitespace-nowrap px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Participants</th>
-              <th className="whitespace-nowrap px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Value</th>
+              <th className="whitespace-nowrap px-4 py-2.5 text-right text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Value</th>
               <th className="whitespace-nowrap px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Version</th>
               <th className="whitespace-nowrap px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Status</th>
               <th className="whitespace-nowrap px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Updated</th>
@@ -183,13 +164,13 @@ export function AgreementTable({
                 ].join(" ")}
                 onClick={() => (window.location.href = `/agreements/${a.key}`)}
               >
-                <td className={["max-w-[280px] px-4", density === "compact" ? "py-1.5" : "py-3"].join(" ")}>
+                <td className={["max-w-[240px] px-4", density === "compact" ? "py-1.5" : "py-3"].join(" ")}>
                   <p className="truncate font-medium text-ink">{a.title}</p>
                   <p className="font-mono text-[11px] text-ink-secondary">{a.reference}</p>
                 </td>
-                <td className="px-4 py-3">
+                <td className="max-w-[200px] px-4 py-3">
                   <p className="text-ink">{a.participants.length} parties</p>
-                  <p className="truncate text-[11px] text-ink-secondary">
+                  <p className="truncate text-[11px] text-ink-secondary" title={a.participants.map((p) => p.displayName ?? p.role).join(" · ")}>
                     {a.participants.map((p) => p.displayName ?? p.role).join(" · ")}
                   </p>
                 </td>
@@ -210,7 +191,7 @@ export function AgreementTable({
                   {a.lastActivity?.timestamp ? (
                     <>
                       <p className="text-ink">{new Date(a.lastActivity.timestamp).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</p>
-                      <p className="truncate text-[11px] text-ink-secondary">{a.lastActivity.label}</p>
+                      <p className="max-w-[150px] truncate text-[11px] text-ink-secondary" title={a.lastActivity.label}>{a.lastActivity.label}</p>
                     </>
                   ) : (
                     <span className="text-ink-faint">—</span>
@@ -226,7 +207,7 @@ export function AgreementTable({
       </div>
 
       {/* Mobile cards */}
-      <ul className="space-y-2 md:hidden">
+      <ul className="space-y-2 lg:hidden">
         {rows.map((a) => (
           <li key={a.key}>
             <Link
