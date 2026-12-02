@@ -132,6 +132,63 @@ export interface TransactionRef {
   blockNumber: string | null;
 }
 
+export interface ParticipantAgreementRole {
+  key: string;
+  reference: string;
+  title: string;
+  state: AgreementStateName;
+  version: number;
+  role: string;
+  approved: boolean;
+  confirmed: boolean;
+}
+
+export interface ParticipantDirectoryEntry {
+  address: string;
+  keystoreRole: string;
+  canSign: boolean;
+  pqc: {
+    registered: boolean;
+    possessionProven: boolean;
+    algorithm: number | null;
+  } | null;
+  pqcKeyFingerprint: string | null;
+  agreements: ParticipantAgreementRole[];
+  agreementCount: number;
+}
+
+export interface AgreementSummary {
+  key: string;
+  agreementId: string;
+  reference: string | null;
+  title: string;
+  category: string | null;
+  state: AgreementStateName;
+  currentVersion: number;
+  createdAt: string | null;
+  participants: { address: string; role: string; displayName: string | null }[];
+  /** Commercial value — only when terms verify against the on-chain commitment. */
+  value: { amount: string; currency: string } | null;
+  valueProvenance: DataProvenance;
+  approvalCount: number;
+  requiredApprovals: number;
+  /** Viewer-specific flags (null when no participant is connected). */
+  viewer: {
+    isParticipant: boolean;
+    approved: boolean;
+    confirmed: boolean;
+  } | null;
+  dispute: {
+    nonce: number;
+    reason: string | null;
+    /** Resolution event found for the current instance (on-chain). */
+    resolved: boolean;
+  } | null;
+  lastActivity: { label: string; timestamp: string | null; provenance: DataProvenance } | null;
+  /** Bounded recent events for activity feeds (provenance-labeled). */
+  events: LifecycleEvent[];
+}
+
 export interface AgreementView {
   /** On-chain numeric key. */
   key: string;

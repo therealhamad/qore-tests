@@ -28,10 +28,10 @@ interface NavItem {
 }
 
 const WORKSPACE: NavItem[] = [
-  { label: "Overview", href: "/", icon: LayoutDashboard, placeholder: true },
+  { label: "Overview", href: "/", icon: LayoutDashboard },
   { label: "Agreements", href: "/agreements", icon: FileSignature },
-  { label: "Approvals & Inbox", href: "/approvals", icon: Inbox, placeholder: true },
-  { label: "Participants", href: "/participants", icon: Users, placeholder: true },
+  { label: "Approvals & Inbox", href: "/approvals", icon: Inbox },
+  { label: "Participants", href: "/participants", icon: Users },
 ];
 
 const SYSTEM: NavItem[] = [

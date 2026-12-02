@@ -200,9 +200,21 @@ export async function resolutionMessage(
   });
 }
 
+/** Read the total number of agreements ever created (next key). */
+export async function nextAgreementId(): Promise<number> {
+  const cfg = await chainConfig();
+  const n = await publicClient().readContract({
+    address: cfg.registryAddress,
+    abi: REGISTRY_ABI,
+    functionName: "nextAgreementId",
+  });
+  return Number(n);
+}
+
 export async function pqcKeyStatus(address: Address): Promise<{
   registered: boolean;
   possessionProven: boolean;
+  algorithm: number | null;
 } | null> {
   const cfg = await chainConfig();
   try {
@@ -212,7 +224,7 @@ export async function pqcKeyStatus(address: Address): Promise<{
       functionName: "keyStatus",
       args: [address],
     });
-    return { registered: r[0], possessionProven: r[3] };
+    return { registered: r[0], possessionProven: r[3], algorithm: Number(r[1]) };
   } catch {
     return null;
   }

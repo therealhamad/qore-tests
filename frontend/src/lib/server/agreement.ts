@@ -14,8 +14,10 @@ import {
   completionConfirmations,
   disputeNonce,
   pqcKeyStatus,
+  nextAgreementId,
 } from "./registry";
 import { lifecycleEvents } from "./events";
+import { disputeAlreadyResolved } from "./actions";
 import { findTermsByCommitment, canonicalTermsOf } from "./terms-records";
 import { loadParticipants } from "./keystore";
 import { agreementCommitmentHex } from "./terms";
@@ -203,7 +205,7 @@ export async function getAgreementView(
   return {
     key: keyStr,
     agreementId: raw.agreementId,
-    reference: current?.appReference ?? raw.agreementId,
+    reference: raw.agreementId,
     title: current?.appTitle ?? raw.agreementId,
     category: current?.appCategory ?? null,
     description: current?.appDescription ?? null,
@@ -245,6 +247,107 @@ export async function participantRole(
   const commitment = await versionCommitment(key, raw.currentVersion);
   const lookup = await findTermsByCommitment(commitment);
   return lookup?.record.roleLabels[idx] ?? null;
+}
+
+/**
+ * Workspace agreement summaries for the list pages.
+ *
+ * Enumerates agreement keys via the registry's own `nextAgreementId()` counter
+ * and assembles a bounded summary per agreement: live state, participants,
+ * commitment-verified value, approval progress, viewer-specific flags, dispute
+ * status and recent events (provenance-labeled). Event scanning is bounded to
+ * one log chunk for lists to keep the request fast.
+ */
+export async function getAgreementSummaries(
+  viewerAddress: string | null,
+): Promise<import("../types").AgreementSummary[]> {
+  const cfg = await chainConfig();
+  const total = await nextAgreementId();
+  const keys: bigint[] = [];
+  for (let k = 1n; k < BigInt(total); k++) keys.push(k);
+
+  type Summary = import("../types").AgreementSummary;
+  const summaries = await Promise.all(
+    keys.map(async (key): Promise<Summary | null> => {
+      const raw = await readAgreement(key).catch(() => null);
+      if (!raw) return null;
+      const keyStr = key.toString();
+
+      const commitment = await versionCommitment(key, raw.currentVersion);
+      const lookup = await findTermsByCommitment(commitment);
+      const verified =
+        lookup != null &&
+        agreementCommitmentHex(canonicalTermsOf(lookup.record)) === commitment;
+      const record = verified ? lookup!.record : null;
+
+      const isParticipant =
+        viewerAddress != null &&
+        raw.participants.some((p) => p.toLowerCase() === viewerAddress.toLowerCase());
+      const viewer = viewerAddress
+        ? {
+            isParticipant,
+            approved: isParticipant
+              ? await hasApproved(key, viewerAddress as Address, raw.currentVersion)
+              : false,
+            confirmed: isParticipant
+              ? await hasConfirmed(key, viewerAddress as Address, raw.currentVersion)
+              : false,
+          }
+        : null;
+
+      const { events, source } = await lifecycleEvents(key, raw.participants, { maxChunks: 1 });
+      const lastWithTime = [...events].reverse().find((e) => e.timestamp);
+
+      const dispute =
+        raw.stateName === "Disputed"
+          ? {
+              nonce: await disputeNonce(key),
+              reason: raw.disputeReason || null,
+              resolved: await disputeAlreadyResolved(key),
+            }
+          : null;
+
+      return {
+        key: keyStr,
+        agreementId: raw.agreementId,
+        reference: raw.agreementId,
+        title: record?.meta.title ?? raw.agreementId,
+        category: record?.meta.category ?? null,
+        state: raw.stateName as import("../types").AgreementStateName,
+        currentVersion: raw.currentVersion,
+        createdAt:
+          raw.createdAtSec > 0n
+            ? new Date(Number(raw.createdAtSec) * 1000).toISOString()
+            : null,
+        participants: raw.participants.map((p, i) => ({
+          address: p,
+          role: record?.roleLabels[i] ?? `Party ${i + 1}`,
+          displayName: record?.meta.displayNames[p] ?? null,
+        })),
+        value:
+          record != null
+            ? {
+                amount: (
+                  BigInt(record.unitPrice) * BigInt(record.quantity)
+                ).toString(),
+                currency: record.currency,
+              }
+            : null,
+        valueProvenance: verified ? "verified-off-chain" : "unverified-off-chain",
+        approvalCount: raw.approvalCount,
+        requiredApprovals: raw.participants.length,
+        viewer,
+        dispute,
+        lastActivity: lastWithTime
+          ? { label: lastWithTime.label, timestamp: lastWithTime.timestamp, provenance: lastWithTime.provenance }
+          : source === "indexed-run-record" && keyStr === "1"
+            ? { label: "Scenario executed", timestamp: null, provenance: "indexed-run-record" as const }
+            : null,
+        events,
+      };
+    }),
+  );
+  return summaries.filter((s): s is Summary => s != null);
 }
 
 export { loadParticipants };

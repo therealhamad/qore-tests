@@ -15,9 +15,37 @@
  */
 import { NextResponse } from "next/server";
 import { performAction, type CreateAgreementInput } from "@/lib/server/actions";
+import { getAgreementSummaries } from "@/lib/server/agreement";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
+
+/**
+ * Workspace agreement registry: every agreement known to the deployed
+ * registry (enumerated via nextAgreementId), as bounded summaries with
+ * provenance-labeled events and — when a participant is connected —
+ * viewer-specific approval/confirmation flags.
+ */
+export async function GET(request: Request) {
+  const url = new URL(request.url);
+  const viewer = url.searchParams.get("participant");
+  const viewerAddress =
+    viewer && /^0x[0-9a-fA-F]{40}$/.test(viewer) ? viewer : null;
+  try {
+    const agreements = await getAgreementSummaries(viewerAddress);
+    return NextResponse.json({ agreements });
+  } catch (err) {
+    return NextResponse.json(
+      {
+        error:
+          err instanceof Error
+            ? `Chain read failed: ${err.message}`
+            : "Chain read failed",
+      },
+      { status: 502 },
+    );
+  }
+}
 
 export async function POST(request: Request) {
   let body: Partial<CreateAgreementInput>;

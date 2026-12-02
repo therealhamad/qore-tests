@@ -48,6 +48,7 @@ async function loadRunRecord(): Promise<RunRecord | null> {
 export async function fetchEventsFromLogs(
   agreementKey: bigint,
   participants: Address[],
+  maxChunks = 4,
 ): Promise<{ events: LifecycleEvent[]; found: boolean }> {
   const cfg = await chainConfig();
   const pc = createPublicClient({ transport: http(cfg.evmRpcUrl) });
@@ -58,8 +59,7 @@ export async function fetchEventsFromLogs(
 
   // The node caps getLogs ranges at 10 000 blocks; scan a bounded window back
   // from the tip. Old (pruned) agreements will simply not be found.
-  const CHUNKS = 4;
-  for (let i = 0; i < CHUNKS && !found; i++) {
+  for (let i = 0; i < maxChunks && !found; i++) {
     const to = latest - BigInt(i) * 9000n;
     const from = to - 9000n;
     let logs;
@@ -383,9 +383,10 @@ function addressForRole(
 export async function lifecycleEvents(
   agreementKey: bigint,
   participants: Address[],
+  opts: { maxChunks?: number } = {},
 ): Promise<{ events: LifecycleEvent[]; source: DataProvenance }> {
   try {
-    const fromLogs = await fetchEventsFromLogs(agreementKey, participants);
+    const fromLogs = await fetchEventsFromLogs(agreementKey, participants, opts.maxChunks ?? 4);
     if (fromLogs.found) return { events: fromLogs.events, source: "on-chain-log" };
   } catch {
     // fall through to stored references

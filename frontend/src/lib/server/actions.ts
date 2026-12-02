@@ -582,7 +582,7 @@ const DISPUTE_RESOLVED_EVENT = parseAbi([
  * recent agreements (they are retained); older agreements fall back to the
  * application-recorded transaction references.
  */
-async function disputeAlreadyResolved(key: bigint): Promise<boolean> {
+export async function disputeAlreadyResolved(key: bigint): Promise<boolean> {
   const cfg = await chainConfig();
   const nonce = await currentDisputeNonce(key);
   const pc = createPublicClient({ transport: http(cfg.evmRpcUrl) });

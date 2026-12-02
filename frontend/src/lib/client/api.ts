@@ -2,7 +2,13 @@
 
 /** Client access to the app's own API routes. */
 
-import type { AgreementView, ActionResult, IdentityOption } from "../types";
+import type {
+  AgreementView,
+  ActionResult,
+  IdentityOption,
+  AgreementSummary,
+  ParticipantDirectoryEntry,
+} from "../types";
 
 export interface NetworkState {
   reachable: boolean;
@@ -29,6 +35,29 @@ export async function fetchIdentities(): Promise<IdentityOption[]> {
   if (!res.ok) throw new Error(`identities failed (${res.status})`);
   const body = (await res.json()) as { identities: IdentityOption[] };
   return body.identities;
+}
+
+export async function fetchAgreementSummaries(
+  participant: string | null,
+): Promise<AgreementSummary[]> {
+  const url = participant
+    ? `/api/agreements?participant=${encodeURIComponent(participant)}`
+    : `/api/agreements`;
+  const res = await fetch(url, { cache: "no-store" });
+  const body = (await res.json()) as { agreements?: AgreementSummary[]; error?: string };
+  if (!res.ok || !body.agreements) {
+    throw new Error(body.error ?? `agreement list failed (${res.status})`);
+  }
+  return body.agreements;
+}
+
+export async function fetchParticipantsDirectory(): Promise<ParticipantDirectoryEntry[]> {
+  const res = await fetch("/api/participants", { cache: "no-store" });
+  const body = (await res.json()) as { participants?: ParticipantDirectoryEntry[]; error?: string };
+  if (!res.ok || !body.participants) {
+    throw new Error(body.error ?? `participant directory failed (${res.status})`);
+  }
+  return body.participants;
 }
 
 export async function fetchAgreement(
