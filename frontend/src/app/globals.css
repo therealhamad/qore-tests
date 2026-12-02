@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/*
+ * QoreChain Coordination — design tokens.
+ * Light minimalism with selective neobrutalist treatment.
+ * Light mode only, by design.
+ */
+@theme {
+  --color-canvas: #f5f3ed;
+  --color-surface: #ffffff;
+  --color-ink: #202020;
+  --color-ink-secondary: #77736b;
+  --color-ink-faint: #a39d92;
+  --color-line: #d9d5cb;
+  --color-line-strong: #202020;
+  --color-accent: #c7f36b;
+  --color-accent-deep: #a8d94e;
+  --color-danger: #b42318;
+  --color-danger-surface: #fbeeec;
+  --color-warning: #b54708;
+  --color-warning-surface: #fdf3e7;
+  --color-info: #175cd3;
+  --color-info-surface: #eef4fe;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+
+  --shadow-hard: 4px 4px 0 0 #202020;
+  --shadow-hard-sm: 3px 3px 0 0 #202020;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Hashes, addresses and tags must never widen the page — this inherits to
+     every element and only affects strings without break opportunities. */
+  overflow-wrap: anywhere;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* Thin, quiet scrollbars — the surfaces are dense. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+/* Focus: visible, square, on-brand. */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Neobrutalist primitives, used sparingly. */
+.panel-hard {
+  border: 2px solid var(--color-line-strong);
+  box-shadow: var(--shadow-hard);
+}
+
+.btn-hard {
+  border: 2px solid var(--color-line-strong);
+  box-shadow: var(--shadow-hard-sm);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+.btn-hard:not(:disabled):hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 #202020;
+}
+.btn-hard:not(:disabled):active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 #202020;
+}
+.btn-hard:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Dotted leader row used in evidence lists. */
+.dotline {
+  background-image: linear-gradient(to right, var(--color-line) 1px, transparent 1px);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  background-position: bottom;
+}
+
+/* Long hashes, addresses and tags must never expand the page: break anywhere
+   inside monospace runs. */
+code,
+.font-mono {
+  overflow-wrap: anywhere;
+}

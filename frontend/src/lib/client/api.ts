@@ -1,0 +1,65 @@
+"use client";
+
+/** Client access to the app's own API routes. */
+
+import type { AgreementView, ActionResult, IdentityOption } from "../types";
+
+export interface NetworkState {
+  reachable: boolean;
+  chainId: number;
+  chainName: string;
+  latestBlock: string | null;
+  registryDeployed: boolean;
+  registryAddress: string;
+  verifierAddress: string;
+  explorerUrl: string | null;
+  error?: string;
+}
+
+export async function fetchNetwork(): Promise<NetworkState> {
+  const res = await fetch("/api/network", { cache: "no-store" });
+  if (!res.ok) throw new Error(`network status failed (${res.status})`);
+  return res.json();
+}
+
+export async function fetchIdentities(): Promise<IdentityOption[]> {
+  const res = await fetch("/api/identities", { cache: "no-store" });
+  if (!res.ok) throw new Error(`identities failed (${res.status})`);
+  const body = (await res.json()) as { identities: IdentityOption[] };
+  return body.identities;
+}
+
+export async function fetchAgreement(
+  key: string,
+  connectedAddress: string | null,
+): Promise<AgreementView> {
+  const url = connectedAddress
+    ? `/api/agreements/${key}?connected=${encodeURIComponent(connectedAddress)}`
+    : `/api/agreements/${key}`;
+  const res = await fetch(url, { cache: "no-store" });
+  const body = (await res.json()) as { agreement?: AgreementView; error?: string };
+  if (!res.ok || !body.agreement) {
+    throw new Error(body.error ?? `agreement read failed (${res.status})`);
+  }
+  return body.agreement;
+}
+
+export async function postAction(
+  key: string,
+  req: {
+    kind: string;
+    actor: string;
+    reason?: string;
+    resumeActive?: boolean;
+    newQuantity?: number;
+    newUnitPriceMicros?: string;
+  },
+): Promise<ActionResult> {
+  const res = await fetch(`/api/agreements/${key}/actions`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(req),
+  });
+  const body = (await res.json()) as ActionResult & { error?: string };
+  return body;
+}
