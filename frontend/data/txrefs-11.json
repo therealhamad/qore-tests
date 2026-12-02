@@ -1,0 +1,74 @@
+[
+  {
+    "txHash": "0x1a5ca517c3e1a41bb699962af9b38d4f2b3333e3f80d688204004c5804c0a7d6",
+    "label": "Agreement created",
+    "kind": "create",
+    "actor": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "blockNumber": "11169887",
+    "recordedAt": "2026-12-02T21:59:35.106Z"
+  },
+  {
+    "txHash": "0x8ede3a1a18f8e2f99cccec68fc20bba3803bd71b094f1fb4a5d1485b02dd105d",
+    "label": "Version 1 approved",
+    "kind": "approve",
+    "actor": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "blockNumber": "11169890",
+    "recordedAt": "2026-12-02T21:59:38.708Z"
+  },
+  {
+    "txHash": "0x579caa6a4a54d0b350f3f2f5bb957d65c6df6efeecc8199a88e3ace8ce8fe862",
+    "label": "Version 1 approved",
+    "kind": "approve",
+    "actor": "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
+    "blockNumber": "11169892",
+    "recordedAt": "2026-12-02T21:59:41.898Z"
+  },
+  {
+    "txHash": "0xd09784cfae3644497fe7cc2da05fa67a30cd05a96e8eda2e742d6dfb3345a606",
+    "label": "Version 1 approved",
+    "kind": "approve",
+    "actor": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "blockNumber": "11169894",
+    "recordedAt": "2026-12-02T21:59:44.664Z"
+  },
+  {
+    "txHash": "0x8baff191cf187bbd140f32e17a23ed28dba0ee9fc9cc847926f9d40ecdf7861c",
+    "label": "Dispute opened",
+    "kind": "open-dispute",
+    "actor": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "blockNumber": "11169896",
+    "recordedAt": "2026-12-02T21:59:48.495Z"
+  },
+  {
+    "txHash": "0x4a02558e9df8bd22165b337b1b6d7f95f2867288461bad0003d6d0312df34e1f",
+    "label": "Amended to version 2",
+    "kind": "amend",
+    "actor": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "blockNumber": "11169970",
+    "recordedAt": "2026-12-02T22:01:35.898Z"
+  },
+  {
+    "txHash": "0xdaf8655c36113662a55e04acd304f61d60fe736d2aec70807114ef9d94430f80",
+    "label": "Version 2 approved",
+    "kind": "approve",
+    "actor": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "blockNumber": "11169976",
+    "recordedAt": "2026-12-02T22:01:45.608Z"
+  },
+  {
+    "txHash": "0xf6edde50c56c20efab2c06c00b91c79ee25490fea3f001ae23af551c7cf7923a",
+    "label": "Version 2 approved",
+    "kind": "approve",
+    "actor": "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
+    "blockNumber": "11169996",
+    "recordedAt": "2026-12-02T22:02:14.651Z"
+  },
+  {
+    "txHash": "0x8a4f84c14620147d734e628ed2e2d6e872e1885b839c1f44ffb83f176612eb51",
+    "label": "Version 2 approved",
+    "kind": "approve",
+    "actor": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "blockNumber": "11170007",
+    "recordedAt": "2026-12-02T22:02:31.003Z"
+  }
+]

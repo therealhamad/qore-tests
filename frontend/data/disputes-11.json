@@ -1,0 +1,12 @@
+[
+  {
+    "agreementKey": "11",
+    "disputeNonce": 1,
+    "category": "Delivery shortfall",
+    "reason": "delivered-92-of-100",
+    "evidenceNote": "GRN-0092 - 92 of 100 units received at dock 4 (application-side)",
+    "initiator": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "openedTxHash": "0x8baff191cf187bbd140f32e17a23ed28dba0ee9fc9cc847926f9d40ecdf7861c",
+    "openedAt": "2026-12-02T21:59:48.493Z"
+  }
+]

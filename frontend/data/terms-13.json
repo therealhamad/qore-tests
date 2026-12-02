@@ -1,0 +1,95 @@
+[
+  {
+    "agreementId": "QC-DEMO-A2",
+    "version": 1,
+    "buyer": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "supplier": "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
+    "logistics": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "product": "Component A",
+    "quantity": 100,
+    "unitPrice": "50000000",
+    "currency": "USD",
+    "deliveryDeadline": "2027-06-30",
+    "conditions": "Buyer confirms receipt at delivery dock.",
+    "roleLabels": [
+      "Buyer",
+      "Supplier",
+      "Logistics provider"
+    ],
+    "meta": {
+      "title": "Component A supply agreement",
+      "reference": "QC-DEMO-A2",
+      "category": "Procurement",
+      "description": "Demo agreement A — prepared in the Disputed state for the live resolution, amendment and fresh-approval walkthrough.",
+      "displayNames": {
+        "0xf69bA366e2fF32497662b987983D31239DC07203": "Meridian Fabrication Ltd.",
+        "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D": "Halden Precision Works",
+        "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D": "Corrida Freight Partners"
+      },
+      "createdBy": "0xf69bA366e2fF32497662b987983D31239DC07203",
+      "createdAt": "2026-12-02T22:46:09.250Z"
+    }
+  },
+  {
+    "agreementId": "QC-DEMO-A2",
+    "version": 2,
+    "buyer": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "supplier": "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
+    "logistics": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "product": "Component A",
+    "quantity": 100,
+    "unitPrice": "50000000",
+    "currency": "USD",
+    "deliveryDeadline": "2027-06-30",
+    "conditions": "Buyer confirms receipt at delivery dock.",
+    "roleLabels": [
+      "Buyer",
+      "Supplier",
+      "Logistics provider"
+    ],
+    "meta": {
+      "title": "Component A supply agreement",
+      "reference": "QC-DEMO-A2",
+      "category": "Procurement",
+      "description": "Demo agreement A — prepared in the Disputed state for the live resolution, amendment and fresh-approval walkthrough.",
+      "displayNames": {
+        "0xf69bA366e2fF32497662b987983D31239DC07203": "Meridian Fabrication Ltd.",
+        "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D": "Halden Precision Works",
+        "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D": "Corrida Freight Partners"
+      },
+      "createdBy": "0xf69bA366e2fF32497662b987983D31239DC07203",
+      "createdAt": "2026-12-02T23:06:05.211Z"
+    }
+  },
+  {
+    "agreementId": "QC-DEMO-A2",
+    "version": 3,
+    "buyer": "0xf69bA366e2fF32497662b987983D31239DC07203",
+    "supplier": "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D",
+    "logistics": "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D",
+    "product": "Component A",
+    "quantity": 92,
+    "unitPrice": "50000000",
+    "currency": "USD",
+    "deliveryDeadline": "2027-06-30",
+    "conditions": "Buyer confirms receipt at delivery dock.",
+    "roleLabels": [
+      "Buyer",
+      "Supplier",
+      "Logistics provider"
+    ],
+    "meta": {
+      "title": "Component A supply agreement",
+      "reference": "QC-DEMO-A2",
+      "category": "Procurement",
+      "description": "Demo agreement A — prepared in the Disputed state for the live resolution, amendment and fresh-approval walkthrough.",
+      "displayNames": {
+        "0xf69bA366e2fF32497662b987983D31239DC07203": "Meridian Fabrication Ltd.",
+        "0x0cB435445E6D8ce3EF5ec74D9576D0ddd4D63C1D": "Halden Precision Works",
+        "0x09eBacdfdDaA0cAd9Aeec4c0FFBa80B22ac4730D": "Corrida Freight Partners"
+      },
+      "createdBy": "0xf69bA366e2fF32497662b987983D31239DC07203",
+      "createdAt": "2026-12-02T23:15:12.342Z"
+    }
+  }
+]
